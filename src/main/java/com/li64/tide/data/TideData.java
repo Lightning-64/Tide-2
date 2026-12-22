@@ -2,6 +2,7 @@ package com.li64.tide.data;
 
 import com.li64.tide.data.fishing.CrateData;
 import com.li64.tide.data.fishing.FishingLootData;
+import com.li64.tide.data.fishing.rarity.RarityFormula;
 import com.li64.tide.data.loaders.AbstractDataLoader;
 import com.li64.tide.data.loaders.FishDataLoader;
 import com.li64.tide.data.loaders.FlatDataLoader;
@@ -19,6 +20,7 @@ import java.util.function.BiConsumer;
 public class TideData {
     private static final List<AbstractDataLoader<?, ?>> LOADERS = new ArrayList<>();
 
+    public static LayeredDataLoader<RarityFormula> RARITY_FORMULAS = registerDataLoader(LayeredDataLoader.of("fishing/rarity", RarityFormula.CODEC));
     public static FishDataLoader FISH = registerDataLoader(new FishDataLoader("fishing/fish"));
     public static LayeredDataLoader<FishingLootData> FISHING_LOOT = registerDataLoader(LayeredDataLoader.of("fishing/loot", FishingLootData.CODEC));
     public static LayeredDataLoader<CrateData> CRATES = registerDataLoader(LayeredDataLoader.of("fishing/crates", CrateData.CODEC));
