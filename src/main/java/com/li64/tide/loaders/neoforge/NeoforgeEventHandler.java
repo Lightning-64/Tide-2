@@ -20,6 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
@@ -32,6 +33,11 @@ public class NeoforgeEventHandler {
     @SubscribeEvent
     public static void registerReloadListeners(final AddReloadListenerEvent event) {
         TideData.onRegisterReloadListeners((id, listener) -> event.addListener(listener));
+    }
+
+    @SubscribeEvent
+    public static void onDatapackSync(final OnDatapackSyncEvent event) {
+        if (event.getPlayer() == null) TideEventHandler.syncReloadedData(event.getPlayerList().getServer());
     }
 
     @SubscribeEvent

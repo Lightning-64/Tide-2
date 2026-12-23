@@ -1,3 +1,8 @@
 {
+  "priority": 2,
+  "name": "Rare",
+  "color": "#3C5E8B",
+  "stars": 3,
+  "translation_key": "journal.rarity.rare",
   "formula": "min(0.25, 0.05 * 1.15 ^ luck)"
 }

@@ -1,30 +1,28 @@
 package com.li64.tide.data.fishing.selector;
 
-import com.li64.tide.Tide;
 import com.li64.tide.data.TideData;
+import com.li64.tide.data.TideLootTables;
 import com.li64.tide.data.fishing.CatchResult;
 import com.li64.tide.data.fishing.FishData;
 import com.li64.tide.data.fishing.FishingContext;
-import com.li64.tide.data.fishing.rarity.RarityFormula;
+import com.li64.tide.data.fishing.FishingLootData;
+import com.li64.tide.data.fishing.selector.FishingRandomSelector.WeightedEntry;
 import com.li64.tide.data.journal.FishRarity;
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
 public class FishSelector implements FishingEntry {
-    private static final FishRarity[] RARITIES = FishRarity.values();
+    private static final FishingLootData FALLBACK_LOOT = FishingLootData.builder().lootTable(TideLootTables.Fishing.RARITY_FALLBACK).build();
 
     @Override
     public double weight(FishingContext context) {
@@ -43,51 +41,99 @@ public class FishSelector implements FishingEntry {
 
     @Override
     public CatchResult getResult(FishingContext context, Map<FishingEntry, Double> results, Predicate<FishingEntry> entryTest) {
-        var pools = eligibleFish(context);
-        if (pools.isEmpty()) return CatchResult.empty();
-
-        double[] chances = rarityChances(context);
         if (results != null) {
-            double[] distribution = rarityDistribution(pools, chances);
-            pools.forEach((rarity, entries) -> {
-                double totalWeight = totalWeight(entries);
-                for (var entry : entries) {
-                    if (entryTest.test(entry.getFirst()))
-                        results.put(entry.getFirst(), distribution[rarity.ordinal()] * (entry.getSecond() / totalWeight));
-                }
+            getFishProbabilities(context).forEach((entry, chance) -> {
+                if (entry instanceof FishData && entryTest.test(entry)) results.put(entry, chance);
             });
+            return CatchResult.empty();
         }
 
-        FishRarity selected = FishRarity.COMMON;
-        for (int index = 1; index < RARITIES.length; index++) {
-            if (context.rng().nextDouble() < chances[index]) selected = RARITIES[index];
+        List<RarityPool> pools = createPools(context);
+        if (pools.isEmpty()) return FALLBACK_LOOT.getResult(context);
+
+        int selected = 0;
+        for (int i = 1; i < pools.size(); i++) {
+            if (context.rng().nextDouble() < pools.get(i).chance()) selected = i;
         }
-        var candidates = pools.get(availableRarity(selected, pools));
-        return FishingRandomSelector.selectWeighted(candidates, context, null, entry -> false);
+        int available = availableRarity(pools, selected);
+        if (available < 0) return FALLBACK_LOOT.getResult(context);
+        return FishingRandomSelector.selectWeighted(pools.get(available).fish(), context, null, entry -> false);
     }
 
-    private static Map<FishRarity, List<Pair<FishData, Double>>> eligibleFish(FishingContext context) {
-        var pools = new EnumMap<FishRarity, List<Pair<FishData, Double>>>(FishRarity.class);
-        for (FishData fish : TideData.FISH.get().values()) {
+    public static FishDistribution getProbabilities(FishingContext context) {
+        return probabilities(createPools(context));
+    }
+
+    public static Map<FishingEntry, Double> getFishProbabilities(FishingContext context) {
+        FishDistribution distribution = getProbabilities(context);
+        Map<FishingEntry, Double> results = new LinkedHashMap<>();
+        for (RarityProbability rarity : distribution.rarities()) {
+            for (FishProbability share : rarity.fish()) {
+                double chance = rarity.chance() * share.chance();
+                if (chance > 0) results.put(share.fish(), chance);
+            }
+        }
+        if (distribution.fallbackChance() > 0) results.put(FALLBACK_LOOT, distribution.fallbackChance());
+        return results;
+    }
+
+    /// Rarity pools
+    private static List<RarityPool> createPools(FishingContext context) {
+        Map<FishRarity, RarityPool> pools = new LinkedHashMap<>();
+        for (FishRarity rarity : TideData.RARITIES.orderedRarities()) {
+            double chance = pools.isEmpty() ? 1 : rarity.definition().orElseThrow().evaluate(context.luck(), id -> playerAttribute(context, id));
+            chance = Double.isFinite(chance) ? Mth.clamp(chance, 0, 1) : 0;
+            pools.put(rarity, new RarityPool(rarity, chance, new ArrayList<>()));
+        }
+
+        for (FishData fish : TideData.FISH.get().data.values()) {
+            FishRarity rarity = fish.profile().rarity();
+            RarityPool pool = pools.get(rarity);
+            if (pool == null) {
+                rarity.definition();
+                continue;
+            }
             if (!fish.shouldKeep(context)) continue;
             double weight = fish.weight(context);
-            if (!Double.isFinite(weight) || weight <= 0) continue;
-            pools.computeIfAbsent(fish.profile().rarity(), rarity -> new ArrayList<>()).add(Pair.of(fish, weight));
+            if (Double.isFinite(weight) && weight > 0) pool.fish().add(new WeightedEntry<>(fish, weight));
         }
-        return pools;
+        return List.copyOf(pools.values());
     }
 
-    private static double[] rarityChances(FishingContext context) {
-        double[] chances = new double[RARITIES.length];
-        for (int i = 1; i < RARITIES.length; i++) {
-            String name = RARITIES[i].getKey();
-            RarityFormula formula = TideData.RARITY_FORMULAS.get().getEntry(Tide.resource(name));
-            if (formula == null) continue;
+    private static List<FishProbability> fishShares(List<WeightedEntry<FishData>> fish) {
+        double totalWeight = fish.stream().mapToDouble(WeightedEntry::weight).sum();
+        return fish.stream().map(weighted -> new FishProbability(weighted.entry(), weighted.weight() / totalWeight))
+                .sorted((first, second) -> Double.compare(second.chance(), first.chance()))
+                .toList();
+    }
 
-            double result = formula.evaluate(context.luck(), id -> playerAttribute(context, id));
-            chances[i] = !Double.isFinite(result) ? 0 : Mth.clamp(result, 0, 1);
+    private static int availableRarity(List<RarityPool> pools, int selected) {
+        for (int i = selected; i >= 0; i--) {
+            if (!pools.get(i).fish().isEmpty()) return i;
         }
-        return chances;
+        return -1;
+    }
+
+    private static FishDistribution probabilities(List<RarityPool> pools) {
+        double[] distribution = new double[pools.size()];
+        double remaining = 1;
+        double unassigned = pools.isEmpty() ? 1 : 0;
+        for (int index = pools.size() - 1; index >= 0; index--) {
+            RarityPool pool = pools.get(index);
+            double chance = pool.chance();
+            unassigned += chance * remaining;
+            remaining *= 1 - chance;
+            if (!pool.fish().isEmpty()) {
+                distribution[index] = unassigned;
+                unassigned = 0;
+            }
+        }
+        List<RarityProbability> probabilities = new ArrayList<>();
+        for (int i = 0; i < pools.size(); i++) {
+            RarityPool pool = pools.get(i);
+            probabilities.add(new RarityProbability(pool.rarity(), distribution[i], fishShares(pool.fish())));
+        }
+        return new FishDistribution(probabilities, unassigned);
     }
 
     private static double playerAttribute(FishingContext context, String id) {
@@ -106,54 +152,16 @@ public class FishSelector implements FishingEntry {
         //?}
     }
 
-    private static FishRarity availableRarity(FishRarity desired, Map<FishRarity, ?> pools) {
-        for (int index = desired.ordinal(); index >= 0; index--) {
-            if (pools.containsKey(RARITIES[index])) return RARITIES[index];
-        }
-        for (int index = desired.ordinal() + 1; index < RARITIES.length; index++) {
-            if (pools.containsKey(RARITIES[index])) return RARITIES[index];
-        }
-        throw new IllegalStateException("No eligible rarity");
+    @Override
+    public MutableComponent getTestKey() {
+        return Component.translatable("commands.fishing.entries.fish_selector");
     }
 
-    public static List<RarityProbability> getProbabilities(FishingContext context) {
-        var pools = eligibleFish(context);
-        if (pools.isEmpty()) return List.of();
-
-        double[] distribution = rarityDistribution(pools, rarityChances(context));
-        return Arrays.stream(RARITIES).map(rarity -> {
-            var entries = pools.getOrDefault(rarity, List.of());
-            double totalWeight = totalWeight(entries);
-            List<FishProbability> fish = entries.stream()
-                    .map(entry -> new FishProbability(entry.getFirst(), entry.getSecond() / totalWeight))
-                    .sorted(Comparator.comparingDouble(FishProbability::chance).reversed())
-                    .toList();
-            return new RarityProbability(rarity, distribution[rarity.ordinal()], fish);
-        }).toList();
-    }
-
-    private static double totalWeight(List<Pair<FishData, Double>> entries) {
-        return entries.stream().mapToDouble(Pair::getSecond).sum();
-    }
-
-    private static double[] rarityDistribution(Map<FishRarity, ?> pools, double[] chances) {
-        double[] distribution = new double[RARITIES.length];
-        double remaining = 1.0;
-        for (int index = RARITIES.length - 1; index >= 0; index--) {
-            FishRarity rarity = availableRarity(RARITIES[index], pools);
-            double chance = index == 0 ? 1.0 : chances[index];
-            distribution[rarity.ordinal()] += chance * remaining;
-            remaining *= 1.0 - chance;
-        }
-        return distribution;
-    }
+    private record RarityPool(FishRarity rarity, double chance, List<WeightedEntry<FishData>> fish) {}
 
     public record FishProbability(FishData fish, double chance) {}
 
     public record RarityProbability(FishRarity rarity, double chance, List<FishProbability> fish) {}
 
-    @Override
-    public MutableComponent getTestKey() {
-        return Component.translatable("commands.fishing.entries.fish_selector");
-    }
+    public record FishDistribution(List<RarityProbability> rarities, double fallbackChance) {}
 }

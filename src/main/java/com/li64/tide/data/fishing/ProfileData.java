@@ -12,21 +12,25 @@ public record ProfileData(Optional<String> description,
                           Optional<String> location,
                           Optional<ResourceLocation> altSprite,
                           Optional<Integer> altSpriteSize,
-                          FishRarity rarity,
+                          Optional<FishRarity> rarityId,
                           JournalGroup group) {
     public static final Codec<ProfileData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.optionalFieldOf("description").forGetter(ProfileData::description),
             Codec.STRING.optionalFieldOf("location").forGetter(ProfileData::location),
             ResourceLocation.CODEC.optionalFieldOf("alt_sprite").forGetter(ProfileData::altSprite),
             Codec.INT.optionalFieldOf("alt_sprite_size").forGetter(ProfileData::altSpriteSize),
-            FishRarity.CODEC.optionalFieldOf("rarity", FishRarity.COMMON).forGetter(ProfileData::rarity),
+            FishRarity.CODEC.optionalFieldOf("rarity").forGetter(ProfileData::rarityId),
             JournalGroup.CODEC.optionalFieldOf("group", JournalGroup.MISC).forGetter(ProfileData::group)
     ).apply(instance, ProfileData::new));
 
     public ProfileData() {
         this(Optional.empty(), Optional.empty(),
                 Optional.empty(), Optional.empty(),
-                FishRarity.COMMON, JournalGroup.MISC);
+                Optional.empty(), JournalGroup.MISC);
+    }
+
+    public FishRarity rarity() {
+        return rarityId.orElseGet(FishRarity::fallback);
     }
 
     public static Builder builder() {
@@ -38,7 +42,7 @@ public record ProfileData(Optional<String> description,
         private String location;
         private ResourceLocation altSprite;
         private int altSpriteSize = 16;
-        private FishRarity rarity = FishRarity.COMMON;
+        private FishRarity rarity;
         private JournalGroup group = JournalGroup.MISC;
 
         private Builder() {}
@@ -74,10 +78,8 @@ public record ProfileData(Optional<String> description,
                     Optional.ofNullable(description),
                     Optional.ofNullable(location),
                     Optional.ofNullable(altSprite),
-                    altSprite == null
-                            ? Optional.empty()
-                            : Optional.of(altSpriteSize),
-                    rarity, group
+                    altSprite == null ? Optional.empty() : Optional.of(altSpriteSize),
+                    Optional.ofNullable(rarity), group
             );
         }
 

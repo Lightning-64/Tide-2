@@ -17,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.LootTableLoadEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -31,6 +32,11 @@ public class ForgeEventHandler {
     @SubscribeEvent
     public static void registerReloadListeners(final AddReloadListenerEvent event) {
         TideData.onRegisterReloadListeners((id, listener) -> event.addListener(listener));
+    }
+
+    @SubscribeEvent
+    public static void onDatapackSync(final OnDatapackSyncEvent event) {
+        if (event.getPlayer() == null) TideEventHandler.syncReloadedData(event.getPlayerList().getServer());
     }
 
     @SubscribeEvent

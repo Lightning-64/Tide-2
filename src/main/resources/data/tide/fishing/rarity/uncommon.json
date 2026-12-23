@@ -1,3 +1,8 @@
 {
+  "priority": 1,
+  "name": "Uncommon",
+  "color": "#75A743",
+  "stars": 2,
+  "translation_key": "journal.rarity.uncommon",
   "formula": "min(0.75, 0.25 * 1.10 ^ luck)"
 }

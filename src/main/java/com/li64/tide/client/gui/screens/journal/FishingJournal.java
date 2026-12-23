@@ -74,7 +74,7 @@ public class FishingJournal extends Screen {
         this.fishByPage = paginate(TideData.FISH.get().valueStream()
                 .filter(FishData::hasJournalEntry)
                 .sorted(Comparator.comparing((FishData a) -> a.profile().group().ordinal())
-                        .thenComparing(a -> a.profile().rarity().ordinal())
+                        .thenComparingInt(a -> a.profile().rarity().priority())
                         .thenComparingDouble(d -> -d.weight()))
                 .collect(Collectors.groupingBy(
                         data -> data.profile().group(),
@@ -117,7 +117,7 @@ public class FishingJournal extends Screen {
         }
 
         if (!currentPage.isEmpty()) pages.add(currentPage);
-        return pages;
+        return pages.isEmpty() ? List.of(Map.of()) : pages;
     }
 
     @Override
@@ -297,13 +297,6 @@ public class FishingJournal extends Screen {
                             }
                         }
                         else {
-                            FishData data = FishData.get(stack).orElse(null);
-                            if (data != null) {
-                                // TODO: render rarity in a tooltip
-                                int numStars = data.profile().rarity().getNumStars();
-                                Component stars = Component.literal("* ".repeat(numStars).stripTrailing());
-                                //graphics.renderTooltip(this.font, stars, mouseX, mouseY);
-                            }
                             if (hasNote && didClick && !updatePage) {
                                 activeNote = new FishyNoteScreen(stack, true);
                                 updatePage = true;

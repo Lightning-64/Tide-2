@@ -21,6 +21,12 @@ public class TideEventHandler {
         playerData.syncTo(player);
     }
 
+    public static void syncReloadedData(MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            Tide.NETWORK.sendToPlayer(new SyncDataMsg(), player);
+        }
+    }
+
     public static void serverStarted() {
         Tide.FISHING_MANAGER = new TideFishingManager();
     }

@@ -15,7 +15,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
@@ -38,8 +37,6 @@ public class FishProfile implements Renderable {
     private final List<ProfileComponent> profileComponents;
     private final Font font;
     private final Component description;
-    private final FishRarity rarity;
-    private final Component rarityPrefix;
 
     public FishProfile(ItemStack fish, FishingJournal journal) {
         this.font = journal.getFont();
@@ -49,11 +46,6 @@ public class FishProfile implements Renderable {
         Component description = Component.translatable(data.profile().description().orElse("journal.description.missing"));
         if (description.getString().contains("journal.description") || description.getString().isBlank()) description = Component.translatable("journal.description.missing");
         this.description = description;
-        this.rarity = data.profile().rarity();
-        Style defaultStyle = Component.literal("").getStyle();
-        this.rarityPrefix = Component.translatable("journal.rarity.title").append(": ")
-                .append(Component.translatable("journal.rarity." + rarity.getKey())
-                        .withStyle(defaultStyle.withColor(rarity.getColor()))).append(" (");
         this.profileComponents = buildComponentsWithStats(fish, data);
     }
 
@@ -227,14 +219,10 @@ public class FishProfile implements Renderable {
         graphics.pose().popPose();
 
         // render rarity text
-        int stars = rarity.getNumStars();
-        int rarityX = tlX + 40;
-        int rarityY = tlY + 167;
-        graphics.drawString(font, rarityPrefix, rarityX, rarityY, TEXT_COLOR, false);
-        for (int i = 0; i < stars; i++) graphics.blit(STAR,
-                rarityX + font.width(rarityPrefix) + i * 8, rarityY, 0, 0,
-                7, 6, 7, 6);
-        graphics.drawString(font, ")", rarityX + font.width(rarityPrefix) + stars * 8, rarityY, TEXT_COLOR, false);
+        FishRarity rarity = data.profile().rarity();
+        Component rarityPrefix = Component.translatable("journal.rarity.title").append(": ").append(rarity.getName().copy().withStyle(style -> style.withColor(rarity.getColor())));
+        RarityComponent.renderRarity(graphics, font, STAR, rarityPrefix, rarity.getNumStars(),
+                tlX + 40, tlY + 167, 156, 8, false);
 
         // render description
         int descX = tlX + 38;

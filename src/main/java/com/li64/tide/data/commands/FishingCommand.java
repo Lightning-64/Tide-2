@@ -39,24 +39,21 @@ public class FishingCommand {
         }
 
         var context = hook.getContext();
-        List<FishSelector.RarityProbability> rarities = FishSelector.getProbabilities(context);
-        if (rarities.isEmpty()) {
-            source.sendFailure(Component.translatable("commands.fishing.nothing_found"));
-            return 0;
-        }
+        var distribution = FishSelector.getProbabilities(context);
 
         source.sendSuccess(() -> Component.translatable("commands.fishing.rarity.title", context.luck()).withStyle(ChatFormatting.GOLD), false);
         source.sendSuccess(() -> Component.translatable("commands.fishing.rarity.description").withStyle(ChatFormatting.GRAY), false);
 
-        for (FishSelector.RarityProbability rarity : rarities) {
-            MutableComponent text = Component.translatable("journal.rarity." + rarity.rarity().getKey()).append(" (" + percent(rarity.chance()) + "):").withStyle(style -> style.withColor(rarity.rarity().getColor()));
-            if (rarity.fish().isEmpty()) {
+        for (var probability : distribution.rarities()) {
+            var rarity = probability.rarity();
+            MutableComponent text = rarity.getName().copy().append(" (" + percent(probability.chance()) + "):").withStyle(style -> style.withColor(rarity.getColor()));
+            if (probability.fish().isEmpty()) {
                 text.append(Component.literal("\n- ").append(Component.translatable("commands.fishing.rarity.empty")).withStyle(ChatFormatting.GRAY));
             } else {
-                for (FishSelector.FishProbability fish : rarity.fish()) {
+                for (var share : probability.fish()) {
                     text.append(Component.literal("\n- ").withStyle(ChatFormatting.WHITE));
-                    text.append(fish.fish().getTestKey().withStyle(ChatFormatting.WHITE));
-                    text.append(Component.literal(" (" + percent(fish.chance()) + ")").withStyle(ChatFormatting.AQUA));
+                    text.append(share.fish().getTestKey().withStyle(ChatFormatting.WHITE));
+                    text.append(Component.literal(" (" + percent(share.chance()) + ")").withStyle(ChatFormatting.AQUA));
                 }
             }
             source.sendSuccess(() -> text, false);

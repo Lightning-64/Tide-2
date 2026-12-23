@@ -647,7 +647,7 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         builder.add("commands.journal.unlock_all", "Unlocked all fish for %s");
         builder.add("commands.fishing.no_hook", "You must cast a fishing rod to use this command");
         builder.add("commands.fishing.nothing_found", "No fishing results were found for this context");
-        builder.add("commands.fishing.rarity.description", "Rarity shows the chance after fallback. Each fish shows its share within that rarity.");
+        builder.add("commands.fishing.rarity.description", "Each fish percentage shows its share within that rarity.");
         builder.add("commands.fishing.rarity.empty", "No eligible fish.");
         builder.add("commands.fishing.rarity.title", "Fish probabilities (Luck %s)");
         builder.add("commands.fishing.results", "Fishing Results:");

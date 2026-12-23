@@ -51,6 +51,16 @@ public class TideFishingLootProvider extends TideAbstractLootProvider {
         );
 
         output.accept(
+                TideLootTables.Fishing.RARITY_FALLBACK,
+                LootTable.lootTable().withPool(LootPool.lootPool()
+                        .add(LootItem.lootTableItem(Items.STICK).setWeight(40))
+                        .add(LootItem.lootTableItem(Items.BONE).setWeight(30))
+                        .add(LootItem.lootTableItem(Items.STRING).setWeight(20))
+                        .add(LootItem.lootTableItem(Items.LEATHER).setWeight(10))
+                )
+        );
+
+        output.accept(
                 TideLootTables.Fishing.JUNK_UNDERGROUND,
                 LootTable.lootTable().withPool(LootPool.lootPool()
                         .add(LootItem.lootTableItem(Items.IRON_NUGGET).setWeight(10))
