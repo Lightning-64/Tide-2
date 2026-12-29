@@ -23,7 +23,7 @@
     "description": "journal.description.tide.pentapus",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 16.0,
   "size": {

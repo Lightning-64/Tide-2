@@ -30,7 +30,8 @@
   "journal_profile": {
     "description": "journal.description.hybrid_aquatic.sheepshead_wrasse",
     "group": "saltwater",
-    "location": "journal.info.location.saltwater"
+    "location": "journal.info.location.saltwater",
+    "rarity": "tide:common"
   },
   "modifiers": [
     {

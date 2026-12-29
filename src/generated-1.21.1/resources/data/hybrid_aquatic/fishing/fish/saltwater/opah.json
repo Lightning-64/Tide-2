@@ -30,7 +30,7 @@
     "description": "journal.description.hybrid_aquatic.opah",
     "group": "saltwater",
     "location": "journal.info.location.saltwater",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "modifiers": [
     {

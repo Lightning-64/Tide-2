@@ -36,7 +36,8 @@
   "journal_profile": {
     "description": "journal.description.tide.rainbow_trout",
     "group": "freshwater",
-    "location": "journal.info.location.freshwater"
+    "location": "journal.info.location.freshwater",
+    "rarity": "tide:common"
   },
   "modifiers": [
     {

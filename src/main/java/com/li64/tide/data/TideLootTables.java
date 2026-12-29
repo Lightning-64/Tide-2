@@ -10,6 +10,7 @@ public class TideLootTables {
         public static final LootTableRef DESERT_WELL_TREASURE = create("gameplay/fishing/desert_well");
         public static final LootTableRef SUNFLOWER_ROD = create("gameplay/fishing/sunflower_rod");
 
+        public static final LootTableRef RARITY_FALLBACK = create("fishing/rarity_fallback");
         public static final LootTableRef JUNK_UNDERGROUND = create("gameplay/fishing/junk_underground");
         public static final LootTableRef JUNK_LAVA = create("gameplay/fishing/junk_lava");
 

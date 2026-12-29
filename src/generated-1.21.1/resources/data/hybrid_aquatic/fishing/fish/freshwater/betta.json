@@ -33,7 +33,7 @@
     "description": "journal.description.hybrid_aquatic.betta",
     "group": "freshwater",
     "location": "journal.info.location.swamp",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 20.0,
   "size": {

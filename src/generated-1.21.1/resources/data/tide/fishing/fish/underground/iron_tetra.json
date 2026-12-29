@@ -27,7 +27,7 @@
     "description": "journal.description.tide.iron_tetra",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 20.0,
   "shiny_data": {

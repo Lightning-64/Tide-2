@@ -260,6 +260,11 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
         return new Builder();
     }
 
+    /// Generate bundled profiles with an explicit starting rarity.
+    public static Builder bundledFishBuilder() {
+        return builder().journalRarity(FishRarity.COMMON);
+    }
+
     public static class Builder {
         private Holder<Item> fish;
         private final List<Holder<Item>> buckets = new ArrayList<>();

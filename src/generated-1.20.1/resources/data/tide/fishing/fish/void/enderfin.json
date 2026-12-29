@@ -21,7 +21,8 @@
   "journal_profile": {
     "description": "journal.description.tide.enderfin",
     "group": "void",
-    "location": "journal.info.location.void"
+    "location": "journal.info.location.void",
+    "rarity": "tide:common"
   },
   "selection_weight": 50.0,
   "size": {

@@ -26,7 +26,8 @@
   "journal_profile": {
     "description": "journal.description.netherdepthsupgrade.lava_pufferfish",
     "group": "lava",
-    "location": "journal.info.location.lava"
+    "location": "journal.info.location.lava",
+    "rarity": "tide:common"
   },
   "selection_weight": 45.0,
   "size": {

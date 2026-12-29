@@ -27,7 +27,7 @@
     "description": "journal.description.hybrid_aquatic.oarfish",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "selection_weight": 6.0,
   "size": {

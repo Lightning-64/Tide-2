@@ -22,7 +22,7 @@
     "description": "journal.description.tide.crimson_fangjaw",
     "group": "lava",
     "location": "journal.info.location.lava",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 24.0,
   "size": {

@@ -21,7 +21,7 @@
     "description": "journal.description.tide.nephrosilu",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 20.0,
   "size": {

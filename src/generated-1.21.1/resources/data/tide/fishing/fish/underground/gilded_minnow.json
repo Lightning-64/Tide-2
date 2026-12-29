@@ -27,7 +27,7 @@
     "description": "journal.description.tide.gilded_minnow",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 12.0,
   "shiny_data": {

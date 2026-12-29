@@ -22,7 +22,7 @@
     "description": "journal.description.tide.alpha_fish",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "selection_quality": 0.5,
   "selection_weight": 2.0,

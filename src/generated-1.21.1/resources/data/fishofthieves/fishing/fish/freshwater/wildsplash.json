@@ -32,7 +32,8 @@
   "journal_profile": {
     "description": "journal.description.fishofthieves.wildsplash",
     "group": "freshwater",
-    "location": "journal.info.location.jungle"
+    "location": "journal.info.location.jungle",
+    "rarity": "tide:common"
   },
   "selection_weight": 28.0,
   "size": {

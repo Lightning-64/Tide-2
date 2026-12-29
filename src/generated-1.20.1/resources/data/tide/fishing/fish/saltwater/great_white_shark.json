@@ -50,7 +50,7 @@
     "description": "journal.description.tide.great_white_shark",
     "group": "saltwater",
     "location": "journal.info.location.saltwater",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "modifiers": [
     {

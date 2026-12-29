@@ -29,7 +29,8 @@
   "journal_profile": {
     "description": "journal.description.tide.tuna",
     "group": "saltwater",
-    "location": "journal.info.location.saltwater"
+    "location": "journal.info.location.saltwater",
+    "rarity": "tide:common"
   },
   "modifiers": [
     {

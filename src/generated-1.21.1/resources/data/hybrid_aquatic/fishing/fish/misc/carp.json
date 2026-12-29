@@ -9,6 +9,7 @@
   },
   "fish": "hybrid_aquatic:carp",
   "journal_profile": {
-    "description": "journal.description.hybrid_aquatic.carp"
+    "description": "journal.description.hybrid_aquatic.carp",
+    "rarity": "tide:common"
   }
 }

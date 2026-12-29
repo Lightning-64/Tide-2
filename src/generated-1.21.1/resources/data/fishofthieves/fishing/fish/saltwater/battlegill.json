@@ -18,7 +18,7 @@
     "description": "journal.description.fishofthieves.battlegill",
     "group": "saltwater",
     "location": "journal.info.location.monuments_and_outposts",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "selection_weight": 30.0,
   "size": {

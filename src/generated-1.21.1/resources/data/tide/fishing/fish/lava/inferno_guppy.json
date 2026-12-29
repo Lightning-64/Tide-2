@@ -17,7 +17,7 @@
     "description": "journal.description.tide.inferno_guppy",
     "group": "lava",
     "location": "journal.info.location.lava",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 16.0,
   "size": {

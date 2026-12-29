@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -53,6 +54,12 @@ public class ForgeEventHandler {
     @SubscribeEvent
     public static void onServerTick(final TickEvent.ServerTickEvent event) {
         if (event.phase == TickEvent.Phase.END) TideEventHandler.endServerTick(event.getServer());
+    }
+
+    /// Sync all connected players on reload and leave single-player login to the join handler.
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
+        if (event.getPlayer() == null) event.getPlayerList().getPlayers().forEach(TideEventHandler::syncData);
     }
 
     @SubscribeEvent

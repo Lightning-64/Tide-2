@@ -33,7 +33,7 @@
     "description": "journal.description.hybrid_aquatic.danio",
     "group": "freshwater",
     "location": "journal.info.location.jungle",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 19.0,
   "size": {

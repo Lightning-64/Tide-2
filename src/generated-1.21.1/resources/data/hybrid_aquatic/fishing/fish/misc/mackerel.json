@@ -9,6 +9,7 @@
   },
   "fish": "hybrid_aquatic:mackerel",
   "journal_profile": {
-    "description": "journal.description.hybrid_aquatic.mackerel"
+    "description": "journal.description.hybrid_aquatic.mackerel",
+    "rarity": "tide:common"
   }
 }

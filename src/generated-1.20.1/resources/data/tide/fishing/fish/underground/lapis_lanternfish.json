@@ -27,7 +27,7 @@
     "description": "journal.description.tide.lapis_lanternfish",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 18.0,
   "size": {

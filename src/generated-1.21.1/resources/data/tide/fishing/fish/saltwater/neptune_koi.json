@@ -35,7 +35,7 @@
     "description": "journal.description.tide.neptune_koi",
     "group": "saltwater",
     "location": "journal.info.location.saltwater",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "selection_quality": 0.5,
   "selection_weight": 5.1,

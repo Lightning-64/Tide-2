@@ -29,7 +29,7 @@
     "description": "journal.description.hybrid_aquatic.triggerfish",
     "group": "saltwater",
     "location": "journal.info.location.saltwater",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "modifiers": [
     {

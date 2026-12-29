@@ -33,7 +33,7 @@
     "description": "journal.description.tide.windbass",
     "group": "underground",
     "location": "journal.info.location.trial_chambers",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "selection_weight": 20.0,
   "size": {

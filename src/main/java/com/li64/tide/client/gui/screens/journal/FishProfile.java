@@ -6,7 +6,6 @@ import com.li64.tide.compat.seasons.SeasonsCompat;
 import com.li64.tide.data.fishing.FishData;
 import com.li64.tide.data.fishing.conditions.types.*;
 import com.li64.tide.data.fishing.modifiers.types.TemperatureModifier;
-import com.li64.tide.data.journal.FishRarity;
 import com.li64.tide.data.player.FishStats;
 import com.li64.tide.data.player.TidePlayerData;
 import com.li64.tide.util.TideUtils;
@@ -15,7 +14,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
@@ -27,6 +25,8 @@ import java.util.Optional;
 
 public class FishProfile implements Renderable {
     private static final ResourceLocation BORDERS = Tide.resource("textures/gui/journal/profile_borders.png");
+    private static final int PROFILE_RARITY_WIDTH = 156;
+    private static final int PROFILE_STAR_SPACING = 8;
     private static final ResourceLocation STAR = Tide.resource("textures/gui/journal/star.png");
 
     private static final int BG_WIDTH = FishingJournal.BG_WIDTH;
@@ -38,8 +38,6 @@ public class FishProfile implements Renderable {
     private final List<ProfileComponent> profileComponents;
     private final Font font;
     private final Component description;
-    private final FishRarity rarity;
-    private final Component rarityPrefix;
 
     public FishProfile(ItemStack fish, FishingJournal journal) {
         this.font = journal.getFont();
@@ -49,11 +47,6 @@ public class FishProfile implements Renderable {
         Component description = Component.translatable(data.profile().description().orElse("journal.description.missing"));
         if (description.getString().contains("journal.description") || description.getString().isBlank()) description = Component.translatable("journal.description.missing");
         this.description = description;
-        this.rarity = data.profile().rarity();
-        Style defaultStyle = Component.literal("").getStyle();
-        this.rarityPrefix = Component.translatable("journal.rarity.title").append(": ")
-                .append(Component.translatable("journal.rarity." + rarity.getKey())
-                        .withStyle(defaultStyle.withColor(rarity.getColor()))).append(" (");
         this.profileComponents = buildComponentsWithStats(fish, data);
     }
 
@@ -226,15 +219,7 @@ public class FishProfile implements Renderable {
         // pop fish scaling
         graphics.pose().popPose();
 
-        // render rarity text
-        int stars = rarity.getNumStars();
-        int rarityX = tlX + 40;
-        int rarityY = tlY + 167;
-        graphics.drawString(font, rarityPrefix, rarityX, rarityY, TEXT_COLOR, false);
-        for (int i = 0; i < stars; i++) graphics.blit(STAR,
-                rarityX + font.width(rarityPrefix) + i * 8, rarityY, 0, 0,
-                7, 6, 7, 6);
-        graphics.drawString(font, ")", rarityX + font.width(rarityPrefix) + stars * 8, rarityY, TEXT_COLOR, false);
+        RarityComponent.renderRarity(graphics, font, STAR, data.profile().rarity(), tlX + 40, tlY + 167, PROFILE_RARITY_WIDTH, PROFILE_STAR_SPACING, false);
 
         // render description
         int descX = tlX + 38;

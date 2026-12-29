@@ -18,14 +18,14 @@ public class HybridAquaticFishData {
     public static final String MOD_ID = CompatHelper.Namespace.HYBRID_AQUATIC;
 
     public static void generate(SimpleDataOutput<FishData> output) {
-        FishData.builder().fish(MOD_ID, "anglerfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "anglerfish")
                 .parent(TideFish.ANGLERFISH)
                 .displayData(display -> display
                         .offsets(0.06f, -0.2f, 0.08f)
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "barreleye")
+        FishData.bundledFishBuilder().fish(MOD_ID, "barreleye")
                 .size(10, 20, 35)
                 .strength(0.4f)
                 .speed(1.3f)
@@ -39,7 +39,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "betta")
+        FishData.bundledFishBuilder().fish(MOD_ID, "betta")
                 .size(6, 12, 30)
                 .strength(0.35f)
                 .speed(0.8f)
@@ -54,7 +54,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "blobfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "blobfish")
                 .size(10, 20, 35)
                 .strength(0.4f)
                 .speed(1.3f)
@@ -68,7 +68,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "blowfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "blowfish")
                 .size(12, 22, 60)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -83,7 +83,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "boxfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "boxfish")
                 .size(40, 50, 90)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -98,21 +98,21 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "carp")
+        FishData.bundledFishBuilder().fish(MOD_ID, "carp")
                 .parent(TideFish.CARP)
                 .displayData(display -> display
                         .offsets(0.05f, -0.15f, 0.08f)
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "coelacanth")
+        FishData.bundledFishBuilder().fish(MOD_ID, "coelacanth")
                 .parent(TideFish.COELACANTH)
                 .displayData(display -> display
                         .offsets(0.14f, -0.25f, 0.08f)
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "clownfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "clownfish")
                 .size(18, 30, 50)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -127,7 +127,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "damselfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "damselfish")
                 .size(10, 23, 40)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -142,7 +142,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "danio")
+        FishData.bundledFishBuilder().fish(MOD_ID, "danio")
                 .size(5, 8, 16)
                 .strength(0.4f)
                 .speed(1.0f)
@@ -160,7 +160,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "discus")
+        FishData.bundledFishBuilder().fish(MOD_ID, "discus")
                 .size(15, 20, 40)
                 .strength(0.4f)
                 .speed(0.9f)
@@ -178,7 +178,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "dragonfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "dragonfish")
                 .size(15, 30, 60)
                 .strength(0.5f)
                 .speed(1.15f)
@@ -193,7 +193,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "flashlight_fish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "flashlight_fish")
                 .size(10, 23, 40)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -208,7 +208,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "flying_fish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "flying_fish")
                 .size(17, 30, 40)
                 .strength(0.3f)
                 .speed(1.25f)
@@ -223,7 +223,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "golden_dorado")
+        FishData.bundledFishBuilder().fish(MOD_ID, "golden_dorado")
                 .size(50, 80, 140)
                 .strength(0.7f)
                 .speed(1.1f)
@@ -238,7 +238,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "goldfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "goldfish")
                 .size(5, 8, 20)
                 .strength(0.3f)
                 .speed(1.5f)
@@ -253,7 +253,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "gourami")
+        FishData.bundledFishBuilder().fish(MOD_ID, "gourami")
                 .size(15, 30, 75)
                 .strength(0.4f)
                 .speed(0.9f)
@@ -271,7 +271,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "herring")
+        FishData.bundledFishBuilder().fish(MOD_ID, "herring")
                 .size(20, 35, 60)
                 .strength(0.5f)
                 .speed(1.0f)
@@ -285,7 +285,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "john_dory")
+        FishData.bundledFishBuilder().fish(MOD_ID, "john_dory")
                 .size(10, 20, 40)
                 .strength(0.4f)
                 .speed(1.0f)
@@ -300,7 +300,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "lionfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "lionfish")
                 .size(10, 23, 40)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -315,14 +315,14 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "mackerel")
+        FishData.bundledFishBuilder().fish(MOD_ID, "mackerel")
                 .parent(TideFish.MACKEREL)
                 .displayData(display -> display
                         .offsets(0.02f, -0.1f, 0.08f)
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "mahi")
+        FishData.bundledFishBuilder().fish(MOD_ID, "mahi")
                 .parent(TideFish.MAHI_MAHI)
                 .displayData(display -> display
                         .shape(FishDisplayShape.SHAPE_2x1)
@@ -330,7 +330,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "moray_eel")
+        FishData.bundledFishBuilder().fish(MOD_ID, "moray_eel")
                 .size(110, 170, 300)
                 .strength(0.6f)
                 .speed(1.2f)
@@ -345,7 +345,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "needlefish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "needlefish")
                 .size(30, 90, 200)
                 .strength(0.4f)
                 .speed(1.25f)
@@ -360,7 +360,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "trevally")
+        FishData.bundledFishBuilder().fish(MOD_ID, "trevally")
                 .size(30, 90, 200)
                 .strength(0.4f)
                 .speed(1.25f)
@@ -375,7 +375,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "tetra")
+        FishData.bundledFishBuilder().fish(MOD_ID, "tetra")
                 .size(4, 7, 15)
                 .strength(0.4f)
                 .speed(1.0f)
@@ -393,7 +393,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "oarfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "oarfish")
                 .size(250, 500, 850)
                 .strength(0.8f)
                 .speed(1.2f)
@@ -408,7 +408,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "opah")
+        FishData.bundledFishBuilder().fish(MOD_ID, "opah")
                 .size(75, 90, 135)
                 .strength(0.5f)
                 .speed(0.8f)
@@ -423,7 +423,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "cichlid")
+        FishData.bundledFishBuilder().fish(MOD_ID, "cichlid")
                 .size(25, 35, 70)
                 .strength(0.4f)
                 .speed(0.9f)
@@ -441,7 +441,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "parrotfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "parrotfish")
                 .size(30, 50, 90)
                 .strength(0.4f)
                 .speed(1.0f)
@@ -455,7 +455,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "pearlfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "pearlfish")
                 .size(40, 60, 100)
                 .strength(0.55f)
                 .speed(1.6f)
@@ -471,7 +471,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "piranha")
+        FishData.bundledFishBuilder().fish(MOD_ID, "piranha")
                 .size(30, 45, 65)
                 .strength(0.5f)
                 .speed(1.0f)
@@ -484,7 +484,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "ratfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "ratfish")
                 .size(30, 65, 110)
                 .strength(0.5f)
                 .speed(1.0f)
@@ -498,7 +498,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "rockfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "rockfish")
                 .size(35, 55, 120)
                 .strength(0.55f)
                 .speed(1.25f)
@@ -513,7 +513,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "sea_bass")
+        FishData.bundledFishBuilder().fish(MOD_ID, "sea_bass")
                 .size(50, 80, 150)
                 .strength(0.5f)
                 .speed(1.0f)
@@ -527,7 +527,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "seahorse")
+        FishData.bundledFishBuilder().fish(MOD_ID, "seahorse")
                 .size(15, 25, 45)
                 .strength(0.4f)
                 .speed(1.2f)
@@ -542,7 +542,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "sheepshead_wrasse")
+        FishData.bundledFishBuilder().fish(MOD_ID, "sheepshead_wrasse")
                 .size(60, 75, 120)
                 .strength(0.4f)
                 .speed(1.0f)
@@ -558,7 +558,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "snailfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "snailfish")
                 .size(40, 60, 90)
                 .strength(0.5f)
                 .speed(1.15f)
@@ -571,7 +571,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "stingray")
+        FishData.bundledFishBuilder().fish(MOD_ID, "stingray")
                 .size(160, 200, 300)
                 .strength(0.65f)
                 .speed(1.1f)
@@ -587,7 +587,7 @@ public class HybridAquaticFishData {
                         .rotation(0f, 0f, 90f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "squirrelfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "squirrelfish")
                 .size(12, 25, 45)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -602,7 +602,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "stonefish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "stonefish")
                 .size(30, 40, 90)
                 .strength(0.55f)
                 .speed(1.25f)
@@ -617,7 +617,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "ocean_sunfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "ocean_sunfish")
                 .size(75, 90, 135)
                 .strength(0.85f)
                 .speed(0.65f)
@@ -633,7 +633,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "pleco")
+        FishData.bundledFishBuilder().fish(MOD_ID, "pleco")
                 .size(8, 12, 20)
                 .strength(0.4f)
                 .speed(0.9f)
@@ -651,7 +651,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "sunfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "sunfish")
                 .size(20, 35, 60)
                 .strength(0.5f)
                 .speed(1.0f)
@@ -665,7 +665,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "surgeonfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "surgeonfish")
                 .size(20, 35, 55)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -680,7 +680,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "tiger_barb")
+        FishData.bundledFishBuilder().fish(MOD_ID, "tiger_barb")
                 .size(8, 12, 20)
                 .strength(0.4f)
                 .speed(0.9f)
@@ -698,7 +698,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "triggerfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "triggerfish")
                 .size(25, 45, 100)
                 .strength(0.45f)
                 .speed(1.25f)
@@ -713,7 +713,7 @@ public class HybridAquaticFishData {
                         .rotation(-90f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "tuna")
+        FishData.bundledFishBuilder().fish(MOD_ID, "tuna")
                 .parent(TideFish.TUNA)
                 .displayData(display -> display
                         .shape(FishDisplayShape.SHAPE_3x1)

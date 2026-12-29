@@ -31,7 +31,7 @@
     "description": "journal.description.tide.spore_stalker",
     "group": "saltwater",
     "location": "journal.info.location.mushroom_island",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_quality": 0.5,
   "selection_weight": 10.0,

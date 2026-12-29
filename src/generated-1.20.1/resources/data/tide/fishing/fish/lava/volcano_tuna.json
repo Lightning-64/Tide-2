@@ -16,7 +16,7 @@
     "description": "journal.description.tide.volcano_tuna",
     "group": "lava",
     "location": "journal.info.location.lava",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 28.0,
   "size": {

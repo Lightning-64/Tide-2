@@ -28,7 +28,8 @@
   "journal_profile": {
     "description": "journal.description.fishofthieves.splashtail",
     "group": "saltwater",
-    "location": "journal.info.location.saltwater"
+    "location": "journal.info.location.saltwater",
+    "rarity": "tide:common"
   },
   "selection_weight": 50.0,
   "size": {

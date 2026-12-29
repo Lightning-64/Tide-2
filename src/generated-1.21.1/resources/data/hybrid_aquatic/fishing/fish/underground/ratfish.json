@@ -27,7 +27,7 @@
     "description": "journal.description.hybrid_aquatic.ratfish",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 20.0,
   "size": {

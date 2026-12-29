@@ -22,7 +22,7 @@
     "description": "journal.description.tide.deep_blue",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 32.0,
   "size": {

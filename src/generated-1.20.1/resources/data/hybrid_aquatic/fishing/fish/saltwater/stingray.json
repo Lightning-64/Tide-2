@@ -28,7 +28,7 @@
     "description": "journal.description.hybrid_aquatic.stingray",
     "group": "saltwater",
     "location": "journal.info.location.saltwater",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "modifiers": [
     {

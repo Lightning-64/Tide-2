@@ -19,6 +19,7 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -54,6 +55,12 @@ public class NeoforgeEventHandler {
     @SubscribeEvent
     public static void onServerTick(final ServerTickEvent.Post event) {
         TideEventHandler.endServerTick(event.getServer());
+    }
+
+    /// Sync all connected players on reload and leave single-player login to the join handler.
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
+        if (event.getPlayer() == null) event.getPlayerList().getPlayers().forEach(TideEventHandler::syncData);
     }
 
     @SubscribeEvent

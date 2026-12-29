@@ -26,7 +26,8 @@
   "journal_profile": {
     "description": "journal.description.fishofthieves.pondie",
     "group": "freshwater",
-    "location": "journal.info.location.freshwater"
+    "location": "journal.info.location.freshwater",
+    "rarity": "tide:common"
   },
   "modifiers": [
     {

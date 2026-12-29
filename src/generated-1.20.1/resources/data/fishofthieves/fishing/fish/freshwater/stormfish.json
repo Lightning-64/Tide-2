@@ -18,7 +18,7 @@
     "description": "journal.description.fishofthieves.stormfish",
     "group": "freshwater",
     "location": "journal.info.location.thunderstorms",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 20.0,
   "size": {

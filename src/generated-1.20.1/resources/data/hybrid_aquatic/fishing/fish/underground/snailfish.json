@@ -26,7 +26,8 @@
   "journal_profile": {
     "description": "journal.description.hybrid_aquatic.snailfish",
     "group": "underground",
-    "location": "journal.info.location.underground"
+    "location": "journal.info.location.underground",
+    "rarity": "tide:common"
   },
   "selection_weight": 30.0,
   "size": {

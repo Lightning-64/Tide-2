@@ -9,6 +9,7 @@
   },
   "fish": "hybrid_aquatic:anglerfish",
   "journal_profile": {
-    "description": "journal.description.hybrid_aquatic.anglerfish"
+    "description": "journal.description.hybrid_aquatic.anglerfish",
+    "rarity": "tide:common"
   }
 }
