@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:arapaima_bucket",
   "conditions": [
     {
@@ -33,6 +34,7 @@
     "y": -0.15
   },
   "fish": "tide:arapaima",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "alt_sprite": "tide:textures/item/arapaima_full.png",
     "alt_sprite_size": 48,

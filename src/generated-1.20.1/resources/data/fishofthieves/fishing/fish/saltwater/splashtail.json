@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": false,
   "behavior": "darts",
   "conditions": [
     {
@@ -25,6 +26,7 @@
     "y": 0.03
   },
   "fish": "fishofthieves:splashtail",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.fishofthieves.splashtail",
     "group": "saltwater",

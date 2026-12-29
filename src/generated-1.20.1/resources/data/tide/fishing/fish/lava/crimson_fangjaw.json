@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:crimson_fangjaw_bucket",
   "conditions": [
     {
@@ -18,6 +19,7 @@
     "y": -0.05
   },
   "fish": "tide:crimson_fangjaw",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.crimson_fangjaw",
     "group": "lava",

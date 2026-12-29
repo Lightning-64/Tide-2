@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:deep_blue_bucket",
   "conditions": [
     {
@@ -18,6 +19,7 @@
     "y": -0.03
   },
   "fish": "tide:deep_blue",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.deep_blue",
     "group": "void",

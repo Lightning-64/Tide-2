@@ -1,5 +1,6 @@
 {
   "parent": "tide:coelacanth",
+  "apply_tide_spawn_conditions": false,
   "display_data": {
     "entity": "hybrid_aquatic:coelacanth",
     "roll": -90.0,
@@ -8,6 +9,7 @@
     "z": 0.08
   },
   "fish": "hybrid_aquatic:coelacanth",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.hybrid_aquatic.coelacanth",
     "rarity": "tide:common"

@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:amber_rockfish_bucket",
   "conditions": [
     {
@@ -18,6 +19,7 @@
     "y": -0.08
   },
   "fish": "tide:amber_rockfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.amber_rockfish",
     "group": "void",

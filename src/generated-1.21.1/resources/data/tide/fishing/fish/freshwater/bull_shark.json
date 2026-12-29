@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "plateau",
   "bucket": "tide:bull_shark_bucket",
   "conditions": [
@@ -46,6 +47,7 @@
     "y": -0.15
   },
   "fish": "tide:bull_shark",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "alt_sprite": "tide:textures/item/bull_shark_full.png",
     "alt_sprite_size": 48,

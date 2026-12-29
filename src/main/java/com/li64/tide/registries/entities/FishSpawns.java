@@ -47,17 +47,16 @@ public final class FishSpawns {
     private FishSpawns() {}
 
     /// Separate only a direct dimension check so nested conditions retain their meaning.
-    private record SpawnCandidate(FishData data, SpawnerData entry, @Nullable FishingMedium medium,
-                             @Nullable DimensionsCondition dimension, List<FishingCondition> conditions) {
-        static SpawnCandidate create(FishData data, SpawnerData entry, @Nullable FishingMedium medium) {
+    private record SpawnCandidate(FishData data, SpawnerData entry, @Nullable FishingMedium medium, boolean overridePlacement, @Nullable DimensionsCondition dimension, List<FishingCondition> conditions) {
+        static SpawnCandidate create(FishData data, SpawnerData entry, @Nullable FishingMedium medium, boolean overridePlacement) {
             var conditions = data.conditions();
             for (int conditionIndex = 0; conditionIndex < conditions.size(); conditionIndex++) {
                 if (conditions.get(conditionIndex).getClass() != DimensionsCondition.class) continue;
                 var remaining = new ArrayList<>(conditions);
                 var dimension = (DimensionsCondition) remaining.remove(conditionIndex);
-                return new SpawnCandidate(data, entry, medium, dimension, List.copyOf(remaining));
+                return new SpawnCandidate(data, entry, medium, overridePlacement, dimension, List.copyOf(remaining));
             }
-            return new SpawnCandidate(data, entry, medium, null, conditions);
+            return new SpawnCandidate(data, entry, medium, overridePlacement, null, conditions);
         }
 
         double spawnWeight(FishingContext context, FishingMedium spawnMedium) {
@@ -74,17 +73,20 @@ public final class FishSpawns {
         TideSpawnConfigs.onRegisterSpawnConfigs(config -> FishData.get(config.entityType()).ifPresent(data -> {
             if (!data.isOriginal()) return;
             var spawn = new SpawnerData(config.entityType(), MIN_FISH_POOL_WEIGHT, config.minGroup(), config.maxGroup());
-            entries.put(spawn.type, SpawnCandidate.create(data, spawn, config.medium()));
+            entries.put(spawn.type, SpawnCandidate.create(data, spawn, config.medium(), false));
         }));
         Map<EntityType<?>, ResourceLocation> sourceFiles = new HashMap<>();
         var definitions = TideData.FISH.get();
         for (ResourceLocation file : definitions.getKeys().stream().sorted().toList()) {
             FishData data = definitions.getEntry(file);
             ResourceLocation item = BuiltInRegistries.ITEM.getKey(data.fish().value());
-            if (!item.getNamespace().equals("minecraft")) continue;
+            if (item.getNamespace().equals(Tide.MOD_ID)) continue;
             ResourceLocation id = data.display().map(display -> display.entityKey().location()).orElse(item);
+            if (id.getNamespace().equals(Tide.MOD_ID)) continue;
             EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
-            if (type == null || !isVanillaFish(type)) continue;
+            if (type == null || type.getCategory() == MobCategory.MISC || !type.canSummon()) continue;
+            boolean vanilla = isVanillaFish(type);
+            if (!vanilla && (id.getNamespace().equals("minecraft") || !data.applyTideSpawnConditions())) continue;
             FishData rules = data.isOriginal() ? data : FishData.get(data.fish().value()).orElse(null);
             if (rules == null || !rules.isOriginal()) continue;
             ResourceLocation previous = sourceFiles.putIfAbsent(type, file);
@@ -93,7 +95,8 @@ public final class FishSpawns {
                 continue;
             }
             var spawn = new SpawnerData(type, MIN_FISH_POOL_WEIGHT, 1, 1);
-            entries.put(type, SpawnCandidate.create(rules, spawn, null));
+            boolean overridePlacement = vanilla || data.ignoreForeignSpawnRestrictions();
+            entries.put(type, SpawnCandidate.create(rules, spawn, null, overridePlacement));
         }
         entries.values().stream().map(SpawnCandidate::data).distinct().forEach(SpawnConditions::warnUnsupported);
         Map<MobCategory, List<SpawnCandidate>> groups = new EnumMap<>(MobCategory.class);
@@ -108,15 +111,31 @@ public final class FishSpawns {
         return type == EntityType.COD || type == EntityType.SALMON || type == EntityType.PUFFERFISH || type == EntityType.TROPICAL_FISH;
     }
 
-    public static boolean isManagedFish(EntityType<?> type) {
-        return managedFish.containsKey(type);
+    /// Foreign fish keep their original fluid restrictions unless placement is explicitly overridden.
+    public static boolean usesTidePlacement(EntityType<?> type) {
+        SpawnCandidate candidate = managedFish.get(type);
+        return candidate != null && (candidate.medium != null || candidate.overridePlacement);
     }
 
-    /// Replace the vanilla depth restriction only for managed vanilla fish.
+    /// Only opted-in foreign fish may bypass their registered placement type.
+    public static boolean overridesForeignPlacement(EntityType<?> type) {
+        SpawnCandidate candidate = managedFish.get(type);
+        return candidate != null && candidate.overridePlacement && !isVanillaFish(type);
+    }
+
+    /// Use each foreign species' own placement flag even when its fishing rules come from a parent.
     @Nullable
     public static <T extends Mob> Boolean checkPlacement(EntityType<T> type, ServerLevelAccessor level, BlockPos pos, RandomSource random) {
-        if (!isVanillaFish(type) || !isManagedFish(type)) return null;
-        return TideFishEntity.checkWaterFishSpawnRules(type, level, MobSpawnType.NATURAL, pos, random);
+        SpawnCandidate candidate = managedFish.get(type);
+        if (candidate == null || !candidate.overridePlacement) return null;
+        if (isVanillaFish(type)) return TideFishEntity.checkWaterFishSpawnRules(type, level, MobSpawnType.NATURAL, pos, random);
+
+        FishingMedium medium = findMedium(level.getLevel(), pos);
+        if (medium == null) return false;
+        if (medium == FishingMedium.WATER) return TideFishEntity.checkWaterFishSpawnRules(type, level, MobSpawnType.NATURAL, pos, random);
+        if (medium == FishingMedium.LAVA) return TideFishEntity.checkLavaFishSpawnRules(type, level, MobSpawnType.NATURAL, pos, random);
+        if (medium == FishingMedium.VOID) return TideFishEntity.checkVoidFishSpawnRules(type, level, MobSpawnType.NATURAL, pos, random);
+        return medium.isAt(pos.below(), level.getLevel()) && medium.isAt(pos.above(), level.getLevel());
     }
 
     /// Preserve the selected school's local range or use a registered range outside its original biomes.

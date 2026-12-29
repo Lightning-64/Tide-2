@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:obsidian_pike_bucket",
   "conditions": [
     {
@@ -12,6 +13,7 @@
     "y": -0.13
   },
   "fish": "tide:obsidian_pike",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.obsidian_pike",
     "group": "lava",

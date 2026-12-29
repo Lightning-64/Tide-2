@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "darts",
   "bucket": "tide:pentapus_bucket",
   "conditions": [
@@ -19,6 +20,7 @@
     "y": -0.15
   },
   "fish": "tide:pentapus",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.pentapus",
     "group": "void",

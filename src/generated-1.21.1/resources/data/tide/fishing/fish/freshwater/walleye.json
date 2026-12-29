@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:walleye_bucket",
   "conditions": [
     {
@@ -45,6 +46,7 @@
     "x": -0.05
   },
   "fish": "tide:walleye",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.walleye",
     "group": "freshwater",

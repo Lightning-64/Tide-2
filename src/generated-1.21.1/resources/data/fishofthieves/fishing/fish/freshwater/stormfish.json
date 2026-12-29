@@ -1,6 +1,11 @@
 {
+  "apply_tide_spawn_conditions": false,
   "behavior": "jitter",
   "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
     {
       "type": "tide:weather",
       "types": [
@@ -14,6 +19,7 @@
     "y": 0.04
   },
   "fish": "fishofthieves:stormfish",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.fishofthieves.stormfish",
     "group": "freshwater",

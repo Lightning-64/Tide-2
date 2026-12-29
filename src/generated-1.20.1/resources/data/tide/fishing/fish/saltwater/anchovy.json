@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "jitter",
   "bucket": "tide:anchovy_bucket",
   "conditions": [
@@ -26,6 +27,7 @@
     "y": 0.06
   },
   "fish": "tide:anchovy",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.anchovy",
     "group": "saltwater",

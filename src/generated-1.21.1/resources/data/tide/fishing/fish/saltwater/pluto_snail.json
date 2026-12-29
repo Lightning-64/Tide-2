@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:pluto_snail_bucket",
   "conditions": [
     {
@@ -34,6 +35,7 @@
     "z": 0.02
   },
   "fish": "tide:pluto_snail",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.pluto_snail",
     "group": "saltwater",

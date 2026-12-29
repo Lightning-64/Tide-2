@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:sturgeon_bucket",
   "conditions": [
     {
@@ -33,6 +34,7 @@
     "y": -0.15
   },
   "fish": "tide:sturgeon",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "alt_sprite": "tide:textures/item/sturgeon_full.png",
     "alt_sprite_size": 32,

@@ -26,7 +26,7 @@ public class NetherDepthsFishData {
     private static final TagKey<Biome> IS_EYEBALL_FISH_BIOME = TagKey.create(Registries.BIOME, Tide.resource(MOD_ID, "is_eyeball_fish_biome"));
 
     public static void generate(SimpleDataOutput<FishData> output) {
-        FishData.bundledFishBuilder().fish(MOD_ID, "searing_cod")
+        FishData.foreignFishBuilder().fish(MOD_ID, "searing_cod")
                 .size(65, 115, 200)
                 .strength(0.7f).speed(1.0f)
                 .selectionWeight(50)
@@ -39,7 +39,7 @@ public class NetherDepthsFishData {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "bonefish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "bonefish")
                 .size(80, 125, 210)
                 .strength(0.7f).speed(0.85f)
                 .behavior(MinigameBehavior.PLATEAU)
@@ -53,7 +53,7 @@ public class NetherDepthsFishData {
                         .rotation(45f, 5.0f, -5.0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "lava_pufferfish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "lava_pufferfish")
                 .size(12.0, 22.0, 75.0)
                 .strength(0.6f).speed(1.25f)
                 .behavior(MinigameBehavior.JITTER)
@@ -67,7 +67,7 @@ public class NetherDepthsFishData {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "obsidianfish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "obsidianfish")
                 .size(60, 90, 150)
                 .strength(0.65f).speed(1.25f)
                 .selectionWeight(30)
@@ -82,7 +82,7 @@ public class NetherDepthsFishData {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "magmacubefish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "magmacubefish")
                 .size(80, 120, 160)
                 .strength(0.65f).speed(1.2f)
                 .behavior(MinigameBehavior.DARTS)
@@ -97,7 +97,7 @@ public class NetherDepthsFishData {
                         .rotation(85.0f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "glowdine")
+        FishData.foreignFishBuilder().fish(MOD_ID, "glowdine")
                 .size(75, 100, 160)
                 .strength(0.65f).speed(1.25f)
                 .selectionWeight(30)
@@ -111,7 +111,7 @@ public class NetherDepthsFishData {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "soulsucker")
+        FishData.foreignFishBuilder().fish(MOD_ID, "soulsucker")
                 .size(110, 170, 260)
                 .strength(0.6f).speed(1.15f)
                 .selectionWeight(22)
@@ -126,7 +126,7 @@ public class NetherDepthsFishData {
                         .rotation(90f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "wither_bonefish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "wither_bonefish")
                 .size(80, 125, 210)
                 .strength(0.7f).speed(1.15f)
                 .behavior(MinigameBehavior.PLATEAU)
@@ -142,7 +142,7 @@ public class NetherDepthsFishData {
                         .rotation(-45.0f, -5.0f, -5.0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "blazefish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "blazefish")
                 .size(80, 125, 210)
                 .strength(0.75f).speed(1.25f)
                 .behavior(MinigameBehavior.PLATEAU)
@@ -156,7 +156,7 @@ public class NetherDepthsFishData {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "fortress_grouper")
+        FishData.foreignFishBuilder().fish(MOD_ID, "fortress_grouper")
                 .size(450, 550, 800)
                 .strength(0.8f).speed(1.3f)
                 .selectionWeight(7)
@@ -172,7 +172,7 @@ public class NetherDepthsFishData {
                         .rotation(90f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "eyeball_fish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "eyeball_fish")
                 .size(140, 200, 360)
                 .strength(0.75f).speed(1.25f)
                 .behavior(MinigameBehavior.DARTS)

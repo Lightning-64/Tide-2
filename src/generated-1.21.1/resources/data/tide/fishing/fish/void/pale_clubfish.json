@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:pale_clubfish_bucket",
   "conditions": [
     {
@@ -18,6 +19,7 @@
     "y": -0.05
   },
   "fish": "tide:pale_clubfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.pale_clubfish",
     "group": "void",

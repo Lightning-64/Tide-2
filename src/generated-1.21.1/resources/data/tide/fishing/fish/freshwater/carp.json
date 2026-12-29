@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "plateau",
   "bucket": "tide:carp_bucket",
   "conditions": [
@@ -46,6 +47,7 @@
     "x": -0.05
   },
   "fish": "tide:carp",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.carp",
     "group": "freshwater",

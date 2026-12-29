@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": false,
   "conditions": [
     {
       "type": "tide:dimension",
@@ -26,6 +27,7 @@
     "z": 0.08
   },
   "fish": "hybrid_aquatic:lionfish",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.hybrid_aquatic.lionfish",
     "group": "saltwater",

@@ -20,6 +20,7 @@ import com.li64.tide.data.journal.JournalGroup;
 import com.li64.tide.util.TideUtils;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -54,6 +55,7 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
                        List<Holder<Item>> buckets,
                        List<String> associatedMods,
                        boolean showInJournal,
+                       SpawnRules spawnRules,
                        List<FishingCondition> conditions,
                        List<FishingModifier> modifiers,
                        double weight, double quality,
@@ -63,6 +65,21 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
                        Optional<SizeData> size,
                        Optional<DisplayData> display,
                        Optional<Holder<Item>> parent) implements FishingEntry, ModAssociatedEntry {
+    /// Keep both keys at the top level while staying within the codec field limit.
+    public record SpawnRules(boolean applyTideSpawnConditions, boolean ignoreForeignSpawnRestrictions) {
+        private static MapCodec<Boolean> spawnFlag(String key) {
+            return Codec.BOOL.optionalFieldOf(key).xmap(value -> value.orElse(false), Optional::ofNullable);
+        }
+
+        private static final MapCodec<SpawnRules> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                spawnFlag("apply_tide_spawn_conditions").forGetter(SpawnRules::applyTideSpawnConditions),
+                spawnFlag("ignore_foreign_spawn_restrictions").forGetter(SpawnRules::ignoreForeignSpawnRestrictions)
+        ).apply(instance, SpawnRules::new));
+    }
+
+    public boolean applyTideSpawnConditions() { return spawnRules.applyTideSpawnConditions(); }
+    public boolean ignoreForeignSpawnRestrictions() { return spawnRules.ignoreForeignSpawnRestrictions(); }
+
     public static LootTable VANILLA_FISH_TABLE;
 
     private static Map<Item, FishData> FISH_BY_ITEM;
@@ -89,6 +106,7 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
             BUCKETS_CODEC.optionalFieldOf("bucket", List.of()).forGetter(FishData::buckets),
             Codec.STRING.listOf().optionalFieldOf("associated_mods", List.of()).forGetter(FishData::associatedMods),
             Codec.BOOL.optionalFieldOf("show_in_journal", true).forGetter(FishData::showInJournal),
+            SpawnRules.CODEC.forGetter(FishData::spawnRules),
             FishingCondition.CODEC.listOf().optionalFieldOf("conditions", List.of()).forGetter(FishData::conditions),
             FishingModifier.CODEC.listOf().optionalFieldOf("modifiers", List.of()).forGetter(FishData::modifiers),
             Codec.DOUBLE.optionalFieldOf("selection_weight", 0.0).forGetter(FishData::weight),
@@ -260,15 +278,22 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
         return new Builder();
     }
 
-    /// Generate bundled profiles with an explicit starting rarity.
+    /// Generate Tide and vanilla profiles with an explicit starting rarity.
     public static Builder bundledFishBuilder() {
-        return builder().journalRarity(FishRarity.COMMON);
+        return builder().journalRarity(FishRarity.COMMON).applyTideSpawnConditions(true).ignoreForeignSpawnRestrictions(true);
+    }
+
+    /// Leave foreign natural spawning to the owning mod unless a datapack opts in.
+    public static Builder foreignFishBuilder() {
+        return builder().journalRarity(FishRarity.COMMON).applyTideSpawnConditions(false).ignoreForeignSpawnRestrictions(false);
     }
 
     public static class Builder {
         private Holder<Item> fish;
         private final List<Holder<Item>> buckets = new ArrayList<>();
         private Holder<Item> parent;
+        private boolean applyTideSpawnConditions;
+        private boolean ignoreForeignSpawnRestrictions;
 
         private final ProfileData.Builder profile = ProfileData.builder();
         private final List<FishingCondition> conditions = new ArrayList<>();
@@ -477,6 +502,16 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
             return this;
         }
 
+        public Builder applyTideSpawnConditions(boolean applyConditions) {
+            this.applyTideSpawnConditions = applyConditions;
+            return this;
+        }
+
+        public Builder ignoreForeignSpawnRestrictions(boolean ignoreRestrictions) {
+            this.ignoreForeignSpawnRestrictions = ignoreRestrictions;
+            return this;
+        }
+
         public Builder parent(Item parent) {
             this.parent = BuiltInRegistries.ITEM.wrapAsHolder(parent);
             return this;
@@ -505,7 +540,7 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
                             BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow()),
                     *///?}
                     List.copyOf(buckets),
-                    List.of(), true,
+                    List.of(), true, new SpawnRules(applyTideSpawnConditions, ignoreForeignSpawnRestrictions),
                     ImmutableList.copyOf(conditions),
                     ImmutableList.copyOf(modifiers),
                     weight, quality,

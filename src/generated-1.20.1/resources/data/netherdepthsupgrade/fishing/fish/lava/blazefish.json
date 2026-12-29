@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": false,
   "behavior": "plateau",
   "conditions": [
     {
@@ -18,6 +19,7 @@
     "z": 0.15
   },
   "fish": "netherdepthsupgrade:blazefish",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.netherdepthsupgrade.blazefish",
     "group": "lava",

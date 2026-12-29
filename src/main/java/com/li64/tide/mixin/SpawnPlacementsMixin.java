@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SpawnPlacements.class)
 public class SpawnPlacementsMixin {
-    /// Apply Tide placement rules to vanilla fish during natural spawning.
+    /// Apply Tide placement rules to vanilla fish and opted-in foreign fish during natural spawning.
     @Inject(method = "checkSpawnRules", at = @At("HEAD"), cancellable = true)
     private static <T extends Mob> void tide$checkPlacement(EntityType<T> type, ServerLevelAccessor level, MobSpawnType reason,
                                                         BlockPos pos, RandomSource random, CallbackInfoReturnable<Boolean> callback) {

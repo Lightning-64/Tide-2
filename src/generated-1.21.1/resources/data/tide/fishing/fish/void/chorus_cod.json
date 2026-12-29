@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "linear_wrap",
   "bucket": "tide:chorus_cod_bucket",
   "conditions": [
@@ -19,6 +20,7 @@
     "y": -0.05
   },
   "fish": "tide:chorus_cod",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.chorus_cod",
     "group": "void",

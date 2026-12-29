@@ -34,13 +34,14 @@ public class NaturalSpawnerMixin {
         if (allowed != null) callback.setReturnValue(allowed);
     }
 
-    /// Extend only the natural spawner's fluid check. School eligibility has already passed.
+    /// Tide checks the medium and depth in checkSpawnRules. Minecraft then checks the hitbox.
     //? if >=1.21 {
     @Redirect(method = "isValidSpawnPostitionForType", at = @At(value = "INVOKE", target =
             "Lnet/minecraft/world/entity/SpawnPlacements;isSpawnPositionOk(" +
             "Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/LevelReader;" +
             "Lnet/minecraft/core/BlockPos;)Z"))
     private static boolean tide$checkPosition(EntityType<?> type, LevelReader level, BlockPos pos) {
+        if (FishSpawns.overridesForeignPlacement(type)) return level.getWorldBorder().isWithinBounds(pos);
         if (SpawnPlacements.isSpawnPositionOk(type, level, pos)) return true;
         var placement = SpawnPlacements.getPlacementType(type);
         boolean water = placement == SpawnPlacementTypes.IN_WATER;
@@ -52,12 +53,13 @@ public class NaturalSpawnerMixin {
             "Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntityType;)Z"))
     private static boolean tide$checkPosition(SpawnPlacements.Type placement, LevelReader level,
                                               BlockPos pos, EntityType<?> type) {
+        if (FishSpawns.overridesForeignPlacement(type)) return level.getWorldBorder().isWithinBounds(pos);
         if (NaturalSpawner.isSpawnPositionOk(placement, level, pos, type)) return true;
         boolean water = placement == SpawnPlacements.Type.IN_WATER;
         boolean lava = placement == SpawnPlacements.Type.IN_LAVA;
     *///?}
         if (!water && !lava) return false;
-        if (!FishSpawns.isManagedFish(type) || !level.getWorldBorder().isWithinBounds(pos)) return false;
+        if (!FishSpawns.usesTidePlacement(type) || !level.getWorldBorder().isWithinBounds(pos)) return false;
 
         var fluid = level.getFluidState(pos);
         if (lava) return !fluid.is(FluidTags.LAVA) && fluid.is(TideTags.Fluids.LAVA_FISHING);

@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:mantyvern_bucket",
   "conditions": [
     {
@@ -19,6 +20,7 @@
     "z": -0.05
   },
   "fish": "tide:mantyvern",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "alt_sprite": "tide:textures/item/mantyvern_full.png",
     "alt_sprite_size": 32,

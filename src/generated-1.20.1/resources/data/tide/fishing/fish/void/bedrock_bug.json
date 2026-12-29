@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "jitter",
   "bucket": "tide:bedrock_bug_bucket",
   "conditions": [
@@ -18,6 +19,7 @@
     "z": 0.02
   },
   "fish": "tide:bedrock_bug",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.bedrock_bug",
     "group": "void",

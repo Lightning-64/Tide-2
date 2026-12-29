@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:smallmouth_bass_bucket",
   "conditions": [
     {
@@ -33,6 +34,7 @@
     "y": -0.1
   },
   "fish": "tide:smallmouth_bass",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.smallmouth_bass",
     "group": "freshwater",
