@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:spore_stalker_bucket",
   "conditions": [
     {
@@ -27,6 +28,7 @@
     "x": -0.05
   },
   "fish": "tide:spore_stalker",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.spore_stalker",
     "group": "saltwater",

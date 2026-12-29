@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "darts",
   "bucket": "tide:swordfish_bucket",
   "conditions": [
@@ -27,6 +28,7 @@
     "y": -0.15
   },
   "fish": "tide:swordfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "alt_sprite": "tide:textures/item/swordfish_full.png",
     "alt_sprite_size": 48,

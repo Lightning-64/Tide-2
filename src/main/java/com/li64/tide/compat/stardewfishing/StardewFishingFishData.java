@@ -21,7 +21,7 @@ public class StardewFishingFishData {
     private static final TagKey<Biome> HAS_JUNGLE_FISH = TagKey.create(Registries.BIOME, Tide.resource(MOD_ID, "has_jungle_fish"));
 
     public static void generate(SimpleDataOutput<FishData> output) {
-        FishData.bundledFishBuilder().fish(MOD_ID, "crystalline_snakehead")
+        FishData.foreignFishBuilder().fish(MOD_ID, "crystalline_snakehead")
                 .size(80, 140, 200)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_RIVER_FISH)
@@ -30,7 +30,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "demon_gar")
+        FishData.foreignFishBuilder().fish(MOD_ID, "demon_gar")
                 .size(120, 180, 280)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_RIVER_FISH)
@@ -39,7 +39,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "goliath_grouper")
+        FishData.foreignFishBuilder().fish(MOD_ID, "goliath_grouper")
                 .size(150, 200, 300)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_NORMAL_OCEAN_FISH)
@@ -48,7 +48,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "storm_tarpon")
+        FishData.foreignFishBuilder().fish(MOD_ID, "storm_tarpon")
                 .size(130, 180, 300)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_NORMAL_OCEAN_FISH)
@@ -57,7 +57,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "cyclops_mahimahi")
+        FishData.foreignFishBuilder().fish(MOD_ID, "cyclops_mahimahi")
                 .size(95, 140, 210)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_WARM_OCEAN_FISH)
@@ -66,7 +66,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "blazing_oarfish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "blazing_oarfish")
                 .size(250, 500, 850)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_WARM_OCEAN_FISH)
@@ -75,7 +75,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "sabretoothed_tigerfish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "sabretoothed_tigerfish")
                 .size(55, 85, 140)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_ARID_FISH)
@@ -84,7 +84,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "golden_snook")
+        FishData.foreignFishBuilder().fish(MOD_ID, "golden_snook")
                 .size(58, 88, 145)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_ARID_FISH)
@@ -93,7 +93,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "chromatic_arapaima")
+        FishData.foreignFishBuilder().fish(MOD_ID, "chromatic_arapaima")
                 .size(240, 340, 460)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_JUNGLE_FISH)
@@ -102,7 +102,7 @@ public class StardewFishingFishData {
                 .journalRarity(FishRarity.LEGENDARY)
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "vampire_payara")
+        FishData.foreignFishBuilder().fish(MOD_ID, "vampire_payara")
                 .size(80, 140, 200)
                 .selectionWeight(2).selectionQuality(0.5)
                 .overworld().water().surface().inBiome(HAS_JUNGLE_FISH)

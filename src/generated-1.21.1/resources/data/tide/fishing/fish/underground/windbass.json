@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "darts",
   "bucket": "tide:windbass_bucket",
   "conditions": [
@@ -29,6 +30,7 @@
     "y": -0.15
   },
   "fish": "tide:windbass",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.windbass",
     "group": "underground",

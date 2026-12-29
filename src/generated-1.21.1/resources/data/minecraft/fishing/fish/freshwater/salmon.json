@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": [
     "minecraft:salmon_bucket",
     "aether:skyroot_salmon_bucket"
@@ -36,6 +37,7 @@
     "y": -0.1
   },
   "fish": "minecraft:salmon",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.minecraft.salmon",
     "group": "freshwater",

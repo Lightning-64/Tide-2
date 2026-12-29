@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:ash_perch_bucket",
   "conditions": [
     {
@@ -11,6 +12,7 @@
     "x": -0.05
   },
   "fish": "tide:ash_perch",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.ash_perch",
     "group": "lava",

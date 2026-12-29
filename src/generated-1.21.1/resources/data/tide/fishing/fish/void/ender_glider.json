@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "plateau",
   "bucket": "tide:ender_glider_bucket",
   "conditions": [
@@ -18,6 +19,7 @@
     "z": -0.05
   },
   "fish": "tide:ender_glider",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.ender_glider",
     "group": "void",

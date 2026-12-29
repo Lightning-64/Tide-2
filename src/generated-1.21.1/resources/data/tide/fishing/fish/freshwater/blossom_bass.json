@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:blossom_bass_bucket",
   "conditions": [
     {
@@ -38,6 +39,7 @@
     "y": -0.1
   },
   "fish": "tide:blossom_bass",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.blossom_bass",
     "group": "freshwater",

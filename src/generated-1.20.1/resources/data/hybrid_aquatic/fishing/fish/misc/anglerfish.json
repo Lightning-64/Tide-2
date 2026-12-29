@@ -1,5 +1,6 @@
 {
   "parent": "tide:anglerfish",
+  "apply_tide_spawn_conditions": false,
   "display_data": {
     "entity": "hybrid_aquatic:anglerfish",
     "roll": -90.0,
@@ -8,6 +9,7 @@
     "z": 0.08
   },
   "fish": "hybrid_aquatic:anglerfish",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.hybrid_aquatic.anglerfish",
     "rarity": "tide:common"

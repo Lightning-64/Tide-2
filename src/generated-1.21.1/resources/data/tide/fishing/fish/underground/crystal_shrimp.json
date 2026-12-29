@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:crystal_shrimp_bucket",
   "conditions": [
     {
@@ -21,6 +22,7 @@
     "x": -0.05
   },
   "fish": "tide:crystal_shrimp",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.crystal_shrimp",
     "group": "underground",

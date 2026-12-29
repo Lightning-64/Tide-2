@@ -1,6 +1,11 @@
 {
+  "apply_tide_spawn_conditions": false,
   "behavior": "jitter",
   "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
     {
       "type": "tide:found_in_structures",
       "structures": [
@@ -16,6 +21,7 @@
     "y": 0.02
   },
   "fish": "fishofthieves:wrecker",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.fishofthieves.wrecker",
     "group": "saltwater",

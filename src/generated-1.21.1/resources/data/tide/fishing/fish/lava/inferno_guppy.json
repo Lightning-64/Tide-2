@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "jitter",
   "bucket": "tide:inferno_guppy_bucket",
   "conditions": [
@@ -13,6 +14,7 @@
     "y": 0.06
   },
   "fish": "tide:inferno_guppy",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.inferno_guppy",
     "group": "lava",

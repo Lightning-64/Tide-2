@@ -9,7 +9,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
 
-public record RarityDefinition(int priority, String name, int color, int stars, Optional<CompiledFormula> formula, Optional<String> translationKey) {
+public record RarityDefinition(int priority, String name, int color, int stars, Optional<CompiledFormula> formula, Optional<String> translationKey, double spawnChance) {
     private static final Codec<Integer> COLOR_CODEC = Codec.STRING.comapFlatMap(color -> {
         if (!color.matches("#[0-9a-fA-F]{6}")) return DataResult.error(() -> "Expected color in #RRGGBB format");
         return DataResult.success(Integer.parseInt(color.substring(1), 16));
@@ -21,7 +21,8 @@ public record RarityDefinition(int priority, String name, int color, int stars, 
             COLOR_CODEC.fieldOf("color").forGetter(RarityDefinition::color),
             Codec.intRange(0, Integer.MAX_VALUE).fieldOf("stars").forGetter(RarityDefinition::stars),
             CompiledFormula.CODEC.optionalFieldOf("formula").forGetter(RarityDefinition::formula),
-            Codec.STRING.optionalFieldOf("translation_key").forGetter(RarityDefinition::translationKey)
+            Codec.STRING.optionalFieldOf("translation_key").forGetter(RarityDefinition::translationKey),
+            Codec.doubleRange(0, 1).optionalFieldOf("spawn_chance", 0.0).forGetter(RarityDefinition::spawnChance)
     ).apply(instance, RarityDefinition::new)).comapFlatMap(rarity -> rarity.name().isBlank() ? DataResult.error(() -> "Rarity name cannot be blank") : DataResult.success(rarity), Function.identity());
 
     public Component displayName() {

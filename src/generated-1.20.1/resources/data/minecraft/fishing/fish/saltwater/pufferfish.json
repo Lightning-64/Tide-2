@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": [
     "minecraft:pufferfish_bucket",
     "aether:skyroot_pufferfish_bucket"
@@ -28,6 +29,7 @@
     "z": -0.1
   },
   "fish": "minecraft:pufferfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.minecraft.pufferfish",
     "group": "saltwater",

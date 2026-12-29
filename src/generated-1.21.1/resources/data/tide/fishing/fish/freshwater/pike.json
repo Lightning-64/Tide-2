@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:pike_bucket",
   "conditions": [
     {
@@ -33,6 +34,7 @@
     "y": -0.13
   },
   "fish": "tide:pike",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.pike",
     "group": "freshwater",

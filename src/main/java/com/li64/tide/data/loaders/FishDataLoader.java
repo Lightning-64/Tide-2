@@ -2,6 +2,7 @@ package com.li64.tide.data.loaders;
 
 import com.li64.tide.data.SendableDataMap;
 import com.li64.tide.data.fishing.FishData;
+import com.li64.tide.registries.entities.FishSpawns;
 import com.mojang.serialization.Codec;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -22,6 +23,7 @@ public class FishDataLoader extends LayeredDataLoader<FishData> {
     protected void apply(@NotNull SendableDataMap<FishData> data, @NotNull ResourceManager manager, @NotNull ProfilerFiller profiler) {
         this.hasGenerated = false;
         super.apply(data, manager, profiler);
+        FishSpawns.rebuild();
     }
 
     @Override

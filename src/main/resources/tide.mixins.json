@@ -25,6 +25,8 @@
       "LootContextParamSetsMixin",
       "MobBucketItemMixin",
       "MobMixin",
+      "NaturalSpawnerMixin",
+      "SpawnPlacementsMixin",
       "PlayerMixin",
       "ProjectileWeaponItemMixin",
       "TidePlayerMixin"

@@ -1,5 +1,6 @@
 {
   "parent": "tide:tuna",
+  "apply_tide_spawn_conditions": false,
   "display_data": {
     "entity": "hybrid_aquatic:tuna",
     "roll": -90.0,
@@ -9,6 +10,7 @@
     "z": 0.08
   },
   "fish": "hybrid_aquatic:tuna",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.hybrid_aquatic.tuna",
     "rarity": "tide:common"

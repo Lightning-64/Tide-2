@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "darts",
   "bucket": "tide:dripstone_darter_bucket",
   "conditions": [
@@ -29,6 +30,7 @@
     "y": -0.02
   },
   "fish": "tide:dripstone_darter",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.dripstone_darter",
     "group": "underground",

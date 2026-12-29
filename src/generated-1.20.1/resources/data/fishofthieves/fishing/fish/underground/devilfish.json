@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": false,
   "conditions": [
     {
       "type": "tide:dimension",
@@ -27,6 +28,7 @@
     "y": 0.02
   },
   "fish": "fishofthieves:devilfish",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.fishofthieves.devilfish",
     "group": "underground",

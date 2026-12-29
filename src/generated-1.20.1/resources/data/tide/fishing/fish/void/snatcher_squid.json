@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "darts",
   "bucket": "tide:snatcher_squid_bucket",
   "conditions": [
@@ -20,6 +21,7 @@
     "z": -0.05
   },
   "fish": "tide:snatcher_squid",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "alt_sprite": "tide:textures/item/snatcher_squid_full.png",
     "alt_sprite_size": 32,

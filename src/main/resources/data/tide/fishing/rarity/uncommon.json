@@ -4,5 +4,6 @@
   "color": "#75A743",
   "stars": 2,
   "translation_key": "journal.rarity.uncommon",
-  "formula": "min(0.75, 0.25 * 1.10 ^ luck)"
+  "formula": "min(0.75, 0.25 * 1.10 ^ luck)",
+  "spawn_chance": 0.1
 }

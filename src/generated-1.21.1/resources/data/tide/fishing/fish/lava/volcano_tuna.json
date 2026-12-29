@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:volcano_tuna_bucket",
   "conditions": [
     {
@@ -12,6 +13,7 @@
     "y": -0.05
   },
   "fish": "tide:volcano_tuna",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.volcano_tuna",
     "group": "lava",

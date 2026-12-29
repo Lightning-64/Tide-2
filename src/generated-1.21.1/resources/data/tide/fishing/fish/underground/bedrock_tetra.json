@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "jitter",
   "bucket": "tide:bedrock_tetra_bucket",
   "conditions": [
@@ -23,6 +24,7 @@
     "y": 0.03
   },
   "fish": "tide:bedrock_tetra",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.bedrock_tetra",
     "group": "underground",

@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "jitter",
   "bucket": "tide:lapis_lanternfish_bucket",
   "conditions": [
@@ -23,6 +24,7 @@
     "y": 0.02
   },
   "fish": "tide:lapis_lanternfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.lapis_lanternfish",
     "group": "underground",

@@ -16,7 +16,7 @@ public class FishOfThievesFishData {
     public static final String MOD_ID = "fishofthieves";
 
     public static void generate(SimpleDataOutput<FishData> output) {
-        FishData.bundledFishBuilder().fish(MOD_ID, "splashtail")
+        FishData.foreignFishBuilder().fish(MOD_ID, "splashtail")
                 .size(45, 60, 115)
                 .strength(0.5f).speed(0.95f)
                 .behavior(MinigameBehavior.DARTS)
@@ -28,7 +28,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(-0.05f, 0.03f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "plentifin")
+        FishData.foreignFishBuilder().fish(MOD_ID, "plentifin")
                 .size(25, 40, 80)
                 .strength(0.45f).speed(1.1f)
                 .selectionWeight(45)
@@ -40,7 +40,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0f, 0.02f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "islehopper")
+        FishData.foreignFishBuilder().fish(MOD_ID, "islehopper")
                 .size(25, 40, 80)
                 .strength(0.45f).speed(1.2f)
                 .behavior(MinigameBehavior.DARTS)
@@ -53,7 +53,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.08f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "ancientscale")
+        FishData.foreignFishBuilder().fish(MOD_ID, "ancientscale")
                 .size(35, 50, 90)
                 .strength(0.58f).speed(1.1f)
                 .selectionWeight(40)
@@ -65,7 +65,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.1f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "pondie")
+        FishData.foreignFishBuilder().fish(MOD_ID, "pondie")
                 .size(30, 45, 85)
                 .strength(0.4f).speed(1.0f)
                 .selectionWeight(32)
@@ -77,7 +77,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.04f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "wildsplash")
+        FishData.foreignFishBuilder().fish(MOD_ID, "wildsplash")
                 .size(30, 45, 85)
                 .strength(0.4f).speed(1.0f)
                 .selectionWeight(28)
@@ -89,7 +89,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.07f, 0f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "devilfish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "devilfish")
                 .size(30, 45, 85)
                 .strength(0.7f).speed(1.3f)
                 .selectionWeight(32)
@@ -101,11 +101,12 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(-0.02f, 0.02f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "stormfish")
+        FishData.foreignFishBuilder().fish(MOD_ID, "stormfish")
                 .size(45, 60, 115)
                 .strength(0.75f).speed(1.25f)
                 .behavior(MinigameBehavior.JITTER)
                 .selectionWeight(20)
+                .water()
                 .weather(WeatherType.STORM)
                 .journalLocation("journal.info.location.thunderstorms")
                 .journalGroup(JournalGroup.FRESHWATER)
@@ -113,11 +114,12 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.02f, 0.04f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "battlegill")
+        FishData.foreignFishBuilder().fish(MOD_ID, "battlegill")
                 .size(30, 45, 85)
                 .strength(0.75f).speed(1.3f)
                 .behavior(MinigameBehavior.PLATEAU)
                 .selectionWeight(30)
+                .water()
                 .condition(StructuresCondition.inStructures(List.of(
                         BuiltinStructures.OCEAN_MONUMENT,
                         BuiltinStructures.PILLAGER_OUTPOST
@@ -128,11 +130,12 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0f, 0.03f, 0f))
                 .build(output);
 
-        FishData.bundledFishBuilder().fish(MOD_ID, "wrecker")
+        FishData.foreignFishBuilder().fish(MOD_ID, "wrecker")
                 .size(30, 45, 85)
                 .strength(0.78f).speed(1.35f)
                 .behavior(MinigameBehavior.JITTER)
                 .selectionWeight(30)
+                .water()
                 .condition(StructuresCondition.inStructures(List.of(
                         BuiltinStructures.SHIPWRECK,
                         BuiltinStructures.SHIPWRECK_BEACHED,

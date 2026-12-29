@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": false,
   "behavior": "plateau",
   "conditions": [
     {
@@ -29,6 +30,7 @@
     "z": 0.275
   },
   "fish": "netherdepthsupgrade:wither_bonefish",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.netherdepthsupgrade.wither_bonefish",
     "group": "lava",

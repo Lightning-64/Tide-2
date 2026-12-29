@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:glowfish_bucket",
   "conditions": [
     {
@@ -23,6 +24,7 @@
     "y": -0.05
   },
   "fish": "tide:glowfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.glowfish",
     "group": "underground",

@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:bluegill_bucket",
   "conditions": [
     {
@@ -33,6 +34,7 @@
     "y": -0.05
   },
   "fish": "tide:bluegill",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.bluegill",
     "group": "freshwater",

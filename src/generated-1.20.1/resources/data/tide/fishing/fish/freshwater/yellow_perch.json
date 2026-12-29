@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:yellow_perch_bucket",
   "conditions": [
     {
@@ -37,6 +38,7 @@
     "x": -0.05
   },
   "fish": "tide:yellow_perch",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.yellow_perch",
     "group": "freshwater",

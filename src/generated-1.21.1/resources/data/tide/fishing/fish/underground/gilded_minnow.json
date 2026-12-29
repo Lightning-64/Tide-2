@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "jitter",
   "bucket": "tide:gilded_minnow_bucket",
   "conditions": [
@@ -23,6 +24,7 @@
     "y": 0.06
   },
   "fish": "tide:gilded_minnow",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.gilded_minnow",
     "group": "underground",

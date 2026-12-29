@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "darts",
   "bucket": "tide:saturn_cuttlefish_bucket",
   "conditions": [
@@ -32,6 +33,7 @@
     "z": 0.02
   },
   "fish": "tide:saturn_cuttlefish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "alt_sprite": "tide:textures/item/saturn_cuttlefish_full.png",
     "alt_sprite_size": 32,

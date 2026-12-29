@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:tuna_bucket",
   "conditions": [
     {
@@ -26,6 +27,7 @@
     "y": -0.15
   },
   "fish": "tide:tuna",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.tuna",
     "group": "saltwater",

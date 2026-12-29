@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "darts",
   "bucket": "tide:blue_neonfish_bucket",
   "conditions": [
@@ -19,6 +20,7 @@
     "y": -0.05
   },
   "fish": "tide:blue_neonfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.blue_neonfish",
     "group": "void",

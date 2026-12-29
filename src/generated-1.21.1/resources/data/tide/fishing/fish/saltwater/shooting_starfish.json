@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "bucket": "tide:shooting_starfish_bucket",
   "conditions": [
     {
@@ -46,6 +47,7 @@
     "z": 0.02
   },
   "fish": "tide:shooting_starfish",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.shooting_starfish",
     "group": "saltwater",

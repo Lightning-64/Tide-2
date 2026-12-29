@@ -1,6 +1,11 @@
 {
+  "apply_tide_spawn_conditions": false,
   "behavior": "plateau",
   "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
     {
       "type": "tide:found_in_structures",
       "structures": [
@@ -14,6 +19,7 @@
     "y": 0.03
   },
   "fish": "fishofthieves:battlegill",
+  "ignore_foreign_spawn_restrictions": false,
   "journal_profile": {
     "description": "journal.description.fishofthieves.battlegill",
     "group": "saltwater",

@@ -1,4 +1,5 @@
 {
+  "apply_tide_spawn_conditions": true,
   "behavior": "jitter",
   "bucket": "tide:dutchman_sock_bucket",
   "conditions": [
@@ -19,6 +20,7 @@
     "y": 0.02
   },
   "fish": "tide:dutchman_sock",
+  "ignore_foreign_spawn_restrictions": true,
   "journal_profile": {
     "description": "journal.description.tide.dutchman_sock",
     "group": "void",
