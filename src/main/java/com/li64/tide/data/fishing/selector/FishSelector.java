@@ -14,12 +14,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.function.IntToDoubleFunction;
 import java.util.function.Predicate;
 
 public class FishSelector implements FishingEntry {
@@ -56,8 +60,7 @@ public class FishSelector implements FishingEntry {
         List<RarityPool> pools = createPools(context);
         if (pools.isEmpty()) return FALLBACK_LOOT.getResult(context);
 
-        int selected = 0;
-        for (int i = 1; i < pools.size(); i++) { if (context.rng().nextDouble() < pools.get(i).chance()) selected = i; }
+        int selected = rollRarity(context.rng(), index -> pools.get(index).chance());
         int available = availableRarity(pools, selected);
         if (available < 0) return FALLBACK_LOOT.getResult(context);
         return FishingRandomSelector.selectWeighted(pools.get(available).fish(), context, null, entry -> false);
@@ -105,7 +108,38 @@ public class FishSelector implements FishingEntry {
 
     private static List<FishProbability> fishShares(List<WeightedEntry<FishData>> fish) {
         double totalWeight = fish.stream().mapToDouble(WeightedEntry::weight).sum();
-        return fish.stream().map(weighted -> new FishProbability(weighted.entry(), weighted.weight() / totalWeight)).sorted((first, second) -> Double.compare(second.chance(), first.chance())).toList();
+        return fish.stream().map(weighted -> new FishProbability(weighted.entry(), weighted.weight() / totalWeight))
+                .sorted((first, second) -> Double.compare(second.chance(), first.chance()))
+                .toList();
+    }
+
+    /// Keep the highest successful sequential roll, starting with the default tier.
+    private static int rollRarity(RandomSource random, IntToDoubleFunction chance) {
+        int tierCount = TideData.RARITIES.orderedRarities().size();
+        int selectedTier = 0;
+        for (int rarityIndex = 1; rarityIndex < tierCount; rarityIndex++) {
+            if (random.nextDouble() < chance.applyAsDouble(rarityIndex)) selectedTier = rarityIndex;
+        }
+        return selectedTier;
+    }
+
+    public static <T> Optional<T> selectSpawn(RandomSource random, Function<FishRarity, T> selectFish) {
+        if (TideData.RARITIES.orderedRarities().isEmpty()) return Optional.empty();
+        return findSpawnRarity(rollRarity(random, TideData.RARITIES::spawnChance), selectFish);
+    }
+
+    /// Search down from the rolled tier, then upward only if every lower tier is empty.
+    private static <T> Optional<T> findSpawnRarity(int desired, Function<FishRarity, T> lookup) {
+        var rarities = TideData.RARITIES.orderedRarities();
+        for (int rarityIndex = desired; rarityIndex >= 0; rarityIndex--) {
+            T selection = lookup.apply(rarities.get(rarityIndex));
+            if (selection != null) return Optional.of(selection);
+        }
+        for (int rarityIndex = desired + 1; rarityIndex < rarities.size(); rarityIndex++) {
+            T selection = lookup.apply(rarities.get(rarityIndex));
+            if (selection != null) return Optional.of(selection);
+        }
+        return Optional.empty();
     }
 
     /// Search only lower fishing tiers before using the fallback loot table.

@@ -1,130 +1,197 @@
 package com.li64.tide.registries.entities;
 
 import com.li64.tide.Tide;
-import com.li64.tide.data.TideTags;
+import com.li64.tide.data.fishing.mediums.FishingMedium;
 import com.li64.tide.registries.entities.fish.TideFishEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.tags.BiomeTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.level.biome.Biome;
 
 import java.util.function.Consumer;
 
-public class TideSpawnConfigs {
+//? if >=1.21 {
+import static net.minecraft.world.entity.SpawnPlacementTypes.IN_LAVA;
+import static net.minecraft.world.entity.SpawnPlacementTypes.IN_WATER;
+import static net.minecraft.world.entity.SpawnPlacementTypes.NO_RESTRICTIONS;
+//?} else {
+/*import static net.minecraft.world.entity.SpawnPlacements.Type.IN_LAVA;
+import static net.minecraft.world.entity.SpawnPlacements.Type.IN_WATER;
+import static net.minecraft.world.entity.SpawnPlacements.Type.NO_RESTRICTIONS;
+*///?}
+
+public final class TideSpawnConfigs {
+    private TideSpawnConfigs() {}
+
+    /// Register the physical placement and school size of each native species.
     public static void onRegisterSpawnConfigs(Consumer<SpawnConfig> registry) {
-        // freshwater
-        registry.accept(waterSpawnConfig("rainbow_trout", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("brook_trout", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("largemouth_bass", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("smallmouth_bass", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("white_crappie", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("black_crappie", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("yellow_perch", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("carp", 10, 3, 2, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("pike", 10, 3, 1, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("bluegill", 10, 5, 3, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("guppy", 6, 3, 2, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("catfish", 6, 3, 2, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("walleye", 6, 3, 2, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("arapaima", 3, 1, 1, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("mirage_catfish", 3, 1, 1, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("sand_tiger_shark", 3, 1, 1, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("slimy_salmon", 3, 2, 1, TideTags.Biomes.HAS_SWAMP_FISH));
-        registry.accept(waterSpawnConfig("frostbite_flounder", 3, 1, 1, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("blossom_bass", 3, 1, 1, TideTags.Biomes.HAS_CHERRY_GROVE_FISH));
-        registry.accept(waterSpawnConfig("sturgeon", 3, 1, 1, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("mooneye", 1, 1, 1, BiomeTags.IS_RIVER));
-        registry.accept(waterSpawnConfig("bull_shark", 1, 1, 1, BiomeTags.IS_RIVER));
+        registry.accept(waterSpawnConfig("rainbow_trout", 3, 5));
+        registry.accept(waterSpawnConfig("brook_trout", 3, 5));
+        registry.accept(waterSpawnConfig("largemouth_bass", 3, 5));
+        registry.accept(waterSpawnConfig("smallmouth_bass", 3, 5));
+        registry.accept(waterSpawnConfig("white_crappie", 3, 5));
+        registry.accept(waterSpawnConfig("black_crappie", 3, 5));
+        registry.accept(waterSpawnConfig("yellow_perch", 3, 5));
+        registry.accept(waterSpawnConfig("carp", 2, 3));
+        registry.accept(waterSpawnConfig("pike", 1, 3));
+        registry.accept(waterSpawnConfig("bluegill", 3, 5));
+        registry.accept(waterSpawnConfig("guppy", 2, 3));
+        registry.accept(waterSpawnConfig("catfish", 2, 3));
+        registry.accept(waterSpawnConfig("walleye", 2, 3));
+        registry.accept(waterSpawnConfig("arapaima", 1, 1));
+        registry.accept(waterSpawnConfig("mirage_catfish", 1, 1));
+        registry.accept(waterSpawnConfig("sand_tiger_shark", 1, 1));
+        registry.accept(waterSpawnConfig("slimy_salmon", 1, 2));
+        registry.accept(waterSpawnConfig("frostbite_flounder", 1, 1));
+        registry.accept(waterSpawnConfig("blossom_bass", 1, 1));
+        registry.accept(waterSpawnConfig("sturgeon", 1, 1));
+        registry.accept(waterSpawnConfig("mooneye", 1, 1));
+        registry.accept(waterSpawnConfig("bull_shark", 1, 1));
 
-        // saltwater
-        registry.accept(waterSpawnConfig("ocean_perch", 10, 5, 3, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("red_snapper", 10, 5, 3, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("flounder", 10, 3, 2, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("anchovy", 10, 6, 6, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("tuna", 10, 4, 2, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("mackerel", 10, 5, 3, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("snook", 10, 5, 3, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("angelfish", 6, 5, 3, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("mahi_mahi", 2, 2, 1, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("sailfish", 2, 2, 1, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("swordfish", 2, 2, 1, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("manta_ray", 2, 1, 1, BiomeTags.IS_OCEAN));
-        registry.accept(waterSpawnConfig("aquathorn", 10, 5, 3, BiomeTags.IS_DEEP_OCEAN));
-        registry.accept(waterSpawnConfig("great_white_shark", 1, 1, 1, BiomeTags.IS_OCEAN));
+        registry.accept(waterSpawnConfig("ocean_perch", 3, 5));
+        registry.accept(waterSpawnConfig("red_snapper", 3, 5));
+        registry.accept(waterSpawnConfig("flounder", 2, 3));
+        registry.accept(waterSpawnConfig("anchovy", 6, 6));
+        registry.accept(waterSpawnConfig("tuna", 2, 4));
+        registry.accept(waterSpawnConfig("mackerel", 3, 5));
+        registry.accept(waterSpawnConfig("snook", 3, 5));
+        registry.accept(waterSpawnConfig("angelfish", 3, 5));
+        registry.accept(waterSpawnConfig("mahi_mahi", 1, 2));
+        registry.accept(waterSpawnConfig("sailfish", 1, 2));
+        registry.accept(waterSpawnConfig("swordfish", 1, 2));
+        registry.accept(waterSpawnConfig("manta_ray", 1, 1));
+        registry.accept(waterSpawnConfig("aquathorn", 3, 5));
+        registry.accept(waterSpawnConfig("great_white_shark", 1, 1));
 
-        // underground
-        registry.accept(waterSpawnConfig("cave_eel", 6, 1, 1, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("cave_crawler", 6, 3, 2, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("deep_grouper", 6, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("shadow_snapper", 6, 4, 2, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("glowfish", 4, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("anglerfish", 4, 1, 1, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("abyss_angler", 4, 1, 1, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("iron_tetra", 4, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("lapis_lanternfish", 4, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("crystal_shrimp", 4, 3, 2, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("luminescent_jellyfish", 2, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("crystalline_carp", 2, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("gilded_minnow", 2, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("bedrock_tetra", 2, 5, 3, BiomeTags.IS_OVERWORLD));
-        registry.accept(waterSpawnConfig("dripstone_darter", 8, 3, 2, TideTags.Biomes.HAS_DRIPSTONE_FISH));
+        registry.accept(waterSpawnConfig("cave_eel", 1, 1));
+        registry.accept(waterSpawnConfig("cave_crawler", 2, 3));
+        registry.accept(waterSpawnConfig("deep_grouper", 3, 5));
+        registry.accept(waterSpawnConfig("shadow_snapper", 2, 4));
+        registry.accept(waterSpawnConfig("glowfish", 3, 5));
+        registry.accept(waterSpawnConfig("anglerfish", 1, 1));
+        registry.accept(waterSpawnConfig("abyss_angler", 1, 1));
+        registry.accept(waterSpawnConfig("iron_tetra", 3, 5));
+        registry.accept(waterSpawnConfig("lapis_lanternfish", 3, 5));
+        registry.accept(waterSpawnConfig("crystal_shrimp", 2, 3));
+        registry.accept(waterSpawnConfig("luminescent_jellyfish", 3, 5));
+        registry.accept(waterSpawnConfig("crystalline_carp", 3, 5));
+        registry.accept(waterSpawnConfig("gilded_minnow", 3, 5));
+        registry.accept(waterSpawnConfig("bedrock_tetra", 3, 5));
+        registry.accept(waterSpawnConfig("dripstone_darter", 2, 3));
 
-        // lava
-        registry.accept(lavaSpawnConfig("magma_mackerel", 10, 5, 3, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("ember_koi", 10, 5, 3, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("ash_perch", 10, 5, 3, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("obsidian_pike", 6, 4, 2, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("volcano_tuna", 6, 5, 3, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("inferno_guppy", 3, 5, 3, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("warped_guppy", 3, 5, 3, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("crimson_fangjaw", 3, 4, 2, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("soulscale", 3, 5, 3, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("witherfin", 3, 4, 2, BiomeTags.IS_NETHER));
-        registry.accept(lavaSpawnConfig("blazing_swordfish", 2, 1, 1, BiomeTags.IS_NETHER));
+        registry.accept(lavaSpawnConfig("magma_mackerel", 3, 5));
+        registry.accept(lavaSpawnConfig("ember_koi", 3, 5));
+        registry.accept(lavaSpawnConfig("ash_perch", 3, 5));
+        registry.accept(lavaSpawnConfig("obsidian_pike", 2, 4));
+        registry.accept(lavaSpawnConfig("volcano_tuna", 3, 5));
+        registry.accept(lavaSpawnConfig("inferno_guppy", 3, 5));
+        registry.accept(lavaSpawnConfig("warped_guppy", 3, 5));
+        registry.accept(lavaSpawnConfig("crimson_fangjaw", 2, 4));
+        registry.accept(lavaSpawnConfig("soulscale", 3, 5));
+        registry.accept(lavaSpawnConfig("witherfin", 2, 4));
+        registry.accept(lavaSpawnConfig("blazing_swordfish", 1, 1));
 
-        // end
-        registry.accept(voidSpawnConfig("pale_clubfish", 10, 5, 3, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("amber_rockfish", 10, 5, 3, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("enderfin", 10, 5, 3, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("chorus_cod", 6, 5, 3, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("ender_glider", 6, 4, 2, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("endergazer", 6, 5, 3, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("violet_carp", 6, 4, 2, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("red_40", 3, 5, 3, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("dutchman_sock", 3, 5, 3, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("elytrout", 3, 4, 2, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("mantyvern", 1, 1, 1, BiomeTags.IS_END));
-        registry.accept(voidSpawnConfig("snatcher_squid", 1, 1, 1, BiomeTags.IS_END));
+        registry.accept(voidSpawnConfig("pale_clubfish", 3, 5));
+        registry.accept(voidSpawnConfig("amber_rockfish", 3, 5));
+        registry.accept(voidSpawnConfig("enderfin", 3, 5));
+        registry.accept(voidSpawnConfig("chorus_cod", 3, 5));
+        registry.accept(voidSpawnConfig("ender_glider", 2, 4));
+        registry.accept(voidSpawnConfig("endergazer", 3, 5));
+        registry.accept(voidSpawnConfig("violet_carp", 2, 4));
+        registry.accept(voidSpawnConfig("red_40", 3, 5));
+        registry.accept(voidSpawnConfig("dutchman_sock", 3, 5));
+        registry.accept(voidSpawnConfig("elytrout", 2, 4));
+        registry.accept(voidSpawnConfig("mantyvern", 1, 1));
+        registry.accept(voidSpawnConfig("snatcher_squid", 1, 1));
+
+        registry.accept(waterSpawnConfig("coelacanth", 1, 1));
+        registry.accept(waterSpawnConfig("marstilus", 1, 1));
+        registry.accept(waterSpawnConfig("neptune_koi", 1, 1));
+        registry.accept(waterSpawnConfig("pluto_snail", 1, 1));
+        registry.accept(waterSpawnConfig("saturn_cuttlefish", 1, 1));
+        registry.accept(waterSpawnConfig("shooting_starfish", 1, 1));
+        registry.accept(waterSpawnConfig("spore_stalker", 1, 1));
+        registry.accept(waterSpawnConfig("sun_emblem", 1, 1));
+        registry.accept(waterSpawnConfig("uranias_pisces", 1, 1));
+        registry.accept(waterSpawnConfig("chasm_eel", 1, 1));
+        registry.accept(waterSpawnConfig("devils_hole_pupfish", 1, 1));
+        registry.accept(waterSpawnConfig("echo_snapper", 1, 1));
+        //? if >=1.21 {
+        registry.accept(waterSpawnConfig("windbass", 1, 1));
+        //?}
+        registry.accept(voidSpawnConfig("alpha_fish", 1, 1));
+        registry.accept(voidSpawnConfig("bedrock_bug", 1, 1));
+        registry.accept(voidSpawnConfig("blue_neonfish", 1, 1));
+        registry.accept(voidSpawnConfig("darkness_eater", 1, 1));
+        registry.accept(voidSpawnConfig("deep_blue", 1, 1));
+        registry.accept(voidSpawnConfig("dragon_fish", 1, 1));
+        registry.accept(voidSpawnConfig("incandescent_larva", 1, 1));
+        registry.accept(voidSpawnConfig("judgment_fish", 1, 1));
+        registry.accept(voidSpawnConfig("nephrosilu", 1, 1));
+        registry.accept(voidSpawnConfig("pentapus", 1, 1));
+        registry.accept(voidSpawnConfig("shadow_shark", 1, 1));
+        registry.accept(voidSpawnConfig("sleepy_carp", 1, 1));
+        registry.accept(voidSpawnConfig("vengeance", 1, 1));
+        registry.accept(voidSpawnConfig("voidseeker", 1, 1));
     }
-    
-    public static SpawnConfig waterSpawnConfig(String entity, int weight, int maxGroupSize, int minGroupSize, TagKey<Biome> biomes) {
-        return new SpawnConfig(entity, weight, maxGroupSize, minGroupSize, MobCategory.WATER_AMBIENT,
-                /*? if >=1.21 {*/SpawnPlacementTypes.IN_WATER/*?} else {*//*SpawnPlacements.Type.IN_WATER*//*?}*/,
-                TideFishEntity::checkWaterFishSpawnRules, biomes);
+
+    private static SpawnConfig waterSpawnConfig(String entity, int minGroupSize, int maxGroupSize) {
+        return new SpawnConfig(
+                entity, minGroupSize, maxGroupSize,
+                FishingMedium.WATER,
+                IN_WATER,
+                TideFishEntity::checkWaterFishSpawnRules
+        );
     }
 
-    public static SpawnConfig lavaSpawnConfig(String entity, int weight, int maxGroupSize, int minGroupSize, TagKey<Biome> biomes) {
-        return new SpawnConfig(entity, weight, maxGroupSize, minGroupSize, MobCategory.WATER_AMBIENT,
-                /*? if >=1.21 {*/SpawnPlacementTypes.IN_LAVA/*?} else {*//*SpawnPlacements.Type.IN_LAVA*//*?}*/,
-                TideFishEntity::checkLavaFishSpawnRules, biomes);
+    private static SpawnConfig lavaSpawnConfig(String entity, int minGroupSize, int maxGroupSize) {
+        return new SpawnConfig(
+                entity, minGroupSize, maxGroupSize,
+                FishingMedium.LAVA,
+                IN_LAVA,
+                TideFishEntity::checkLavaFishSpawnRules
+        );
     }
 
-    public static SpawnConfig voidSpawnConfig(String entity, int weight, int maxGroupSize, int minGroupSize, TagKey<Biome> biomes) {
-        return new SpawnConfig(entity, weight, maxGroupSize, minGroupSize, MobCategory.WATER_AMBIENT,
-                /*? if >=1.21 {*/SpawnPlacementTypes.NO_RESTRICTIONS/*?} else {*//*SpawnPlacements.Type.NO_RESTRICTIONS*//*?}*/,
-                TideFishEntity::checkVoidFishSpawnRules, biomes);
+    private static SpawnConfig voidSpawnConfig(String entity, int minGroupSize, int maxGroupSize) {
+        return new SpawnConfig(
+                entity, minGroupSize, maxGroupSize,
+                FishingMedium.VOID,
+                NO_RESTRICTIONS,
+                TideFishEntity::checkVoidFishSpawnRules
+        );
     }
 
-    public record SpawnConfig(EntityType<Mob> entityType, int weight, int maxGroup, int minGroup, MobCategory mobCategory,
-                              /*? if >=1.21 {*/SpawnPlacementType/*?} else {*//*SpawnPlacements.Type*//*?}*/ placementType,
-                              SpawnPlacements.SpawnPredicate<Mob> spawnPredicate, TagKey<Biome> biomes) {
+    public record SpawnConfig(
+            EntityType<Mob> entityType,
+            int minGroup,
+            int maxGroup,
+            FishingMedium medium,
+            //? if >=1.21 {
+            SpawnPlacementType placementType,
+            //?} else {
+            /*SpawnPlacements.Type placementType,
+            *///?}
+            SpawnPlacements.SpawnPredicate<Mob> spawnPredicate
+    ) {
         @SuppressWarnings("unchecked")
-        public SpawnConfig(String entity, int weight, int maxGroupSize, int minGroupSize, MobCategory category,
-                           /*? if >=1.21 {*/SpawnPlacementType/*?} else {*//*SpawnPlacements.Type*//*?}*/ placementType,
-                           SpawnPlacements.SpawnPredicate<Mob> predicate, TagKey<Biome> biomes) {
-            this((EntityType<Mob>) BuiltInRegistries.ENTITY_TYPE.get(Tide.resource(entity)),
-                    weight, maxGroupSize, minGroupSize, category, placementType, predicate, biomes);
+        public SpawnConfig(
+                String entity,
+                int minGroupSize,
+                int maxGroupSize,
+                FishingMedium medium,
+                //? if >=1.21 {
+                SpawnPlacementType placementType,
+                //?} else {
+                /*SpawnPlacements.Type placementType,
+                *///?}
+                SpawnPlacements.SpawnPredicate<Mob> predicate) {
+            this(
+                    (EntityType<Mob>) BuiltInRegistries.ENTITY_TYPE.get(Tide.resource(entity)),
+                    minGroupSize,
+                    maxGroupSize,
+                    medium,
+                    placementType,
+                    predicate
+            );
         }
     }
 }

@@ -17,6 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 public final class RarityDataLoader extends LayeredDataLoader<RarityDefinition> {
+    private double[] spawnChances = new double[0];
     private List<FishRarity> orderedRarities = List.of();
     private final Set<ResourceLocation> unknownRarities = ConcurrentHashMap.newKeySet();
 
@@ -29,6 +30,13 @@ public final class RarityDataLoader extends LayeredDataLoader<RarityDefinition> 
     protected void parseOrLog(ResourceLocation key, Reader reader, Consumer<RarityDefinition> onSuccess) {
         JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
         if (!isWholeNumber(json, "priority", key) || !isWholeNumber(json, "stars", key)) return;
+        if (json.has("spawn_chance")) {
+            var chance = json.get("spawn_chance");
+            if (!(chance instanceof JsonPrimitive number) || !number.isNumber() || !(number.getAsDouble() >= 0 && number.getAsDouble() <= 1)) {
+                logInvalidData("Invalid spawn_chance for rarity '{}', expected a number from 0 to 1", key);
+                return;
+            }
+        }
         var result = getEntryCodec().parse(JsonOps.INSTANCE, json);
         result.error().ifPresent(error -> logInvalidData("Invalid rarity '{}': {}", key, error.message()));
         result.result().ifPresent(definition -> {
@@ -55,7 +63,7 @@ public final class RarityDataLoader extends LayeredDataLoader<RarityDefinition> 
         return false;
     }
 
-    /// Refresh ordered tiers after reload or network synchronization.
+    /// Refresh ordered tiers and spawn chances after reload or network synchronization.
     @Override
     public void onDataUpdated() {
         Map<ResourceLocation, RarityDefinition> validRarities = new LinkedHashMap<>();
@@ -79,11 +87,13 @@ public final class RarityDataLoader extends LayeredDataLoader<RarityDefinition> 
         }
         this.data = new SendableDataMap<>(validRarities, getEntryCodec());
         this.orderedRarities = validRarities.keySet().stream().map(FishRarity::new).toList();
+        this.spawnChances = validRarities.values().stream().mapToDouble(RarityDefinition::spawnChance).toArray();
         this.unknownRarities.clear();
         if (orderedRarities.isEmpty()) Tide.LOG.error("No valid fishing rarities loaded; fish selection is unavailable");
     }
 
     public List<FishRarity> orderedRarities() { return orderedRarities; }
+    public double spawnChance(int rarityIndex) { return spawnChances[rarityIndex]; }
 
     private static void logInvalidData(String message, Object... arguments) {
         if (Tide.SERVER_CONFIG.general.logDataErrors) Tide.LOG.error(message, arguments);

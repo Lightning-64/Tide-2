@@ -10,8 +10,6 @@ import com.li64.tide.network.TideMessages;
 import com.li64.tide.registries.*;
 import com.li64.tide.registries.entities.TideSpawnConfigs;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
@@ -80,11 +78,6 @@ public class FabricEntrypoint implements ModInitializer {
             }));
 
         TideSpawnConfigs.onRegisterSpawnConfigs(config -> {
-            BiomeModifications.addSpawn(
-                    BiomeSelectors.tag(config.biomes()),
-                    config.mobCategory(), config.entityType(),
-                    config.weight(), config.minGroup(), config.maxGroup()
-            );
             SpawnPlacements.register(
                     config.entityType(),
                     config.placementType(),
