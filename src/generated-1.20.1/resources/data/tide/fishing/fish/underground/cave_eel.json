@@ -26,7 +26,8 @@
   "journal_profile": {
     "description": "journal.description.tide.cave_eel",
     "group": "underground",
-    "location": "journal.info.location.underground"
+    "location": "journal.info.location.underground",
+    "rarity": "tide:common"
   },
   "selection_weight": 50.0,
   "size": {

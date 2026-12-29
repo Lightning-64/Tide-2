@@ -28,7 +28,7 @@
     "description": "journal.description.tide.anglerfish",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 30.0,
   "size": {

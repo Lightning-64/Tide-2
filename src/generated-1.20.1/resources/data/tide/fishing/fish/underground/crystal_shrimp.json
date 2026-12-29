@@ -25,7 +25,7 @@
     "description": "journal.description.tide.crystal_shrimp",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 17.0,
   "size": {

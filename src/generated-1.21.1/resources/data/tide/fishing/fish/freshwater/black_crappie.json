@@ -28,7 +28,8 @@
   "journal_profile": {
     "description": "journal.description.tide.black_crappie",
     "group": "freshwater",
-    "location": "journal.info.location.freshwater"
+    "location": "journal.info.location.freshwater",
+    "rarity": "tide:common"
   },
   "modifiers": [
     {

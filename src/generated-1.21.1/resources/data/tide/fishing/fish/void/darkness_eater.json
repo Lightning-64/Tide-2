@@ -26,7 +26,7 @@
     "description": "journal.description.tide.darkness_eater",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "selection_quality": 0.5,
   "selection_weight": 5.0,

@@ -34,7 +34,7 @@
     "description": "journal.description.tide.slimy_salmon",
     "group": "freshwater",
     "location": "journal.info.location.swamp",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_quality": 0.5,
   "selection_weight": 7.0,

@@ -23,7 +23,7 @@
     "description": "journal.description.tide.dutchman_sock",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 18.0,
   "size": {

@@ -34,7 +34,7 @@
     "description": "journal.description.hybrid_aquatic.cichlid",
     "group": "freshwater",
     "location": "journal.info.location.jungle",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 18.0,
   "size": {

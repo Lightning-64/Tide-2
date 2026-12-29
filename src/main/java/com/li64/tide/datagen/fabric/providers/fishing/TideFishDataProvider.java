@@ -39,7 +39,7 @@ public class TideFishDataProvider extends SimpleDataProvider<FishData> {
         // generate fish data from TideFish class
 
         TideFish.DATA_BUILDERS.forEach((item, constructor) -> {
-            FishData.Builder builder = FishData.builder();
+            FishData.Builder builder = FishData.bundledFishBuilder();
             constructor.accept(builder.fish(item));
             ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(item);
             if (TideFish.ENTITY_DATA.containsKey(itemKey.getPath())) {
@@ -51,7 +51,7 @@ public class TideFishDataProvider extends SimpleDataProvider<FishData> {
 
         // vanilla fish data
 
-        FishData.builder().fish(Items.SALMON).bucket(Items.SALMON_BUCKET)
+        FishData.bundledFishBuilder().fish(Items.SALMON).bucket(Items.SALMON_BUCKET)
                 .bucket(CompatHelper.Namespace.AETHER, "skyroot_salmon_bucket")
                 .size(55.0, 95.0, 145.0)
                 .strength(0.4f).speed(0.9f)
@@ -66,7 +66,7 @@ public class TideFishDataProvider extends SimpleDataProvider<FishData> {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(Items.COD).bucket(Items.COD_BUCKET)
+        FishData.bundledFishBuilder().fish(Items.COD).bucket(Items.COD_BUCKET)
                 .bucket(CompatHelper.Namespace.AETHER, "skyroot_cod_bucket")
                 .size(65.0, 115.0, 200.0)
                 .strength(0.5f).speed(1.0f)
@@ -80,7 +80,7 @@ public class TideFishDataProvider extends SimpleDataProvider<FishData> {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(Items.PUFFERFISH).bucket(Items.PUFFERFISH_BUCKET)
+        FishData.bundledFishBuilder().fish(Items.PUFFERFISH).bucket(Items.PUFFERFISH_BUCKET)
                 .bucket(CompatHelper.Namespace.AETHER, "skyroot_pufferfish_bucket")
                 .size(12.0, 22.0, 75.0)
                 .strength(0.6f).speed(1.25f)
@@ -95,7 +95,7 @@ public class TideFishDataProvider extends SimpleDataProvider<FishData> {
                         .rotation(0f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(Items.TROPICAL_FISH).bucket(Items.TROPICAL_FISH_BUCKET)
+        FishData.bundledFishBuilder().fish(Items.TROPICAL_FISH).bucket(Items.TROPICAL_FISH_BUCKET)
                 .bucket(CompatHelper.Namespace.AETHER, "skyroot_tropical_fish_bucket")
                 .size(10.0, 35.0, 100.0)
                 .strength(0.4f).speed(1.1f)

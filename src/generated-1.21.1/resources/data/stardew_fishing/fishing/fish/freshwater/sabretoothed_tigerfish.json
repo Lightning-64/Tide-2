@@ -26,7 +26,7 @@
     "description": "journal.description.stardew_fishing.sabretoothed_tigerfish",
     "group": "freshwater",
     "location": "journal.info.location.desert",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "selection_quality": 0.5,
   "selection_weight": 2.0,

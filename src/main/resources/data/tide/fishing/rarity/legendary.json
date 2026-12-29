@@ -1,3 +1,8 @@
 {
+  "priority": 4,
+  "name": "Legendary",
+  "color": "#DE9E41",
+  "stars": 5,
+  "translation_key": "journal.rarity.legendary",
   "formula": "min(0.04, 0.003 * 1.225 ^ luck)"
 }

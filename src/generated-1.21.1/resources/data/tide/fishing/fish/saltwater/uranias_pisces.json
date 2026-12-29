@@ -38,7 +38,7 @@
     "description": "journal.description.tide.uranias_pisces",
     "group": "saltwater",
     "location": "journal.info.location.saltwater",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "selection_quality": 0.5,
   "selection_weight": 4.0,

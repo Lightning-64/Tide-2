@@ -28,7 +28,7 @@
     "description": "journal.description.tide.devils_hole_pupfish",
     "group": "underground",
     "location": "journal.info.location.underground",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "selection_quality": 0.5,
   "selection_weight": 1.5,

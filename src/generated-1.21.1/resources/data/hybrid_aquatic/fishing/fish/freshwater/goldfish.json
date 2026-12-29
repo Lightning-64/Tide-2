@@ -32,7 +32,7 @@
     "description": "journal.description.hybrid_aquatic.goldfish",
     "group": "freshwater",
     "location": "journal.info.location.cherry_grove",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 40.0,
   "size": {

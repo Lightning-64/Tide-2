@@ -24,7 +24,7 @@
     "description": "journal.description.tide.dragon_fish",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "selection_quality": 0.5,
   "selection_weight": 1.0,

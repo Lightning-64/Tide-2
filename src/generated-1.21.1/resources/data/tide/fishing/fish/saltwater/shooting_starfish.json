@@ -50,7 +50,7 @@
     "description": "journal.description.tide.shooting_starfish",
     "group": "saltwater",
     "location": "journal.info.location.deep_ocean",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "selection_quality": 0.5,
   "selection_weight": 1.5,

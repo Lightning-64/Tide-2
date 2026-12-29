@@ -33,7 +33,8 @@
   "journal_profile": {
     "description": "journal.description.tide.snook",
     "group": "saltwater",
-    "location": "journal.info.location.coast"
+    "location": "journal.info.location.coast",
+    "rarity": "tide:common"
   },
   "modifiers": [
     {

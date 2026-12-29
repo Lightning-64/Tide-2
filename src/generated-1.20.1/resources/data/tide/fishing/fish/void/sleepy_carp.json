@@ -21,7 +21,8 @@
   "journal_profile": {
     "description": "journal.description.tide.sleepy_carp",
     "group": "void",
-    "location": "journal.info.location.void"
+    "location": "journal.info.location.void",
+    "rarity": "tide:common"
   },
   "selection_weight": 40.0,
   "size": {

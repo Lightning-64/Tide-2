@@ -20,7 +20,8 @@
   "journal_profile": {
     "description": "journal.description.tide.incandescent_larva",
     "group": "void",
-    "location": "journal.info.location.void"
+    "location": "journal.info.location.void",
+    "rarity": "tide:common"
   },
   "selection_weight": 45.0,
   "size": {

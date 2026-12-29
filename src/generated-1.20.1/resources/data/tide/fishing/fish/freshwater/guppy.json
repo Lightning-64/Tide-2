@@ -30,7 +30,7 @@
     "description": "journal.description.tide.guppy",
     "group": "freshwater",
     "location": "journal.info.location.freshwater",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "modifiers": [
     {

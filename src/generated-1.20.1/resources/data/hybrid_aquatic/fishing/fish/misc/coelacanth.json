@@ -9,6 +9,7 @@
   },
   "fish": "hybrid_aquatic:coelacanth",
   "journal_profile": {
-    "description": "journal.description.hybrid_aquatic.coelacanth"
+    "description": "journal.description.hybrid_aquatic.coelacanth",
+    "rarity": "tide:common"
   }
 }

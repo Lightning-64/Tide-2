@@ -42,7 +42,7 @@
     "description": "journal.description.tide.echo_snapper",
     "group": "underground",
     "location": "journal.info.location.deep_dark",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "selection_weight": 16.0,
   "size": {

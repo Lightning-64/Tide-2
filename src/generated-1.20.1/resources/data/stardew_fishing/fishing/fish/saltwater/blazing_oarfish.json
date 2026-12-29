@@ -26,7 +26,7 @@
     "description": "journal.description.stardew_fishing.blazing_oarfish",
     "group": "saltwater",
     "location": "journal.info.location.saltwater_warm",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "selection_quality": 0.5,
   "selection_weight": 2.0,

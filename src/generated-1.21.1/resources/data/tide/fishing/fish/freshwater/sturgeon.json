@@ -39,7 +39,7 @@
     "description": "journal.description.tide.sturgeon",
     "group": "freshwater",
     "location": "journal.info.location.freshwater",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "modifiers": [
     {

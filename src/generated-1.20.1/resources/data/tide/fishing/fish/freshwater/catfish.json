@@ -45,7 +45,7 @@
     "description": "journal.description.tide.catfish",
     "group": "freshwater",
     "location": "journal.info.location.freshwater",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "modifiers": [
     {

@@ -31,7 +31,7 @@
     "description": "journal.description.fishofthieves.devilfish",
     "group": "underground",
     "location": "journal.info.location.dripstone_caves",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 32.0,
   "size": {

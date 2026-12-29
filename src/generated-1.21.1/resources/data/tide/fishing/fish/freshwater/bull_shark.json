@@ -52,7 +52,7 @@
     "description": "journal.description.tide.bull_shark",
     "group": "freshwater",
     "location": "journal.info.location.river",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "modifiers": [
     {

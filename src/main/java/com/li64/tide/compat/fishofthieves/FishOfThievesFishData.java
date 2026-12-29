@@ -16,7 +16,7 @@ public class FishOfThievesFishData {
     public static final String MOD_ID = "fishofthieves";
 
     public static void generate(SimpleDataOutput<FishData> output) {
-        FishData.builder().fish(MOD_ID, "splashtail")
+        FishData.bundledFishBuilder().fish(MOD_ID, "splashtail")
                 .size(45, 60, 115)
                 .strength(0.5f).speed(0.95f)
                 .behavior(MinigameBehavior.DARTS)
@@ -28,7 +28,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(-0.05f, 0.03f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "plentifin")
+        FishData.bundledFishBuilder().fish(MOD_ID, "plentifin")
                 .size(25, 40, 80)
                 .strength(0.45f).speed(1.1f)
                 .selectionWeight(45)
@@ -40,7 +40,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0f, 0.02f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "islehopper")
+        FishData.bundledFishBuilder().fish(MOD_ID, "islehopper")
                 .size(25, 40, 80)
                 .strength(0.45f).speed(1.2f)
                 .behavior(MinigameBehavior.DARTS)
@@ -53,7 +53,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.08f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "ancientscale")
+        FishData.bundledFishBuilder().fish(MOD_ID, "ancientscale")
                 .size(35, 50, 90)
                 .strength(0.58f).speed(1.1f)
                 .selectionWeight(40)
@@ -65,7 +65,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.1f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "pondie")
+        FishData.bundledFishBuilder().fish(MOD_ID, "pondie")
                 .size(30, 45, 85)
                 .strength(0.4f).speed(1.0f)
                 .selectionWeight(32)
@@ -77,7 +77,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.04f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "wildsplash")
+        FishData.bundledFishBuilder().fish(MOD_ID, "wildsplash")
                 .size(30, 45, 85)
                 .strength(0.4f).speed(1.0f)
                 .selectionWeight(28)
@@ -89,7 +89,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.07f, 0f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "devilfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "devilfish")
                 .size(30, 45, 85)
                 .strength(0.7f).speed(1.3f)
                 .selectionWeight(32)
@@ -101,7 +101,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(-0.02f, 0.02f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "stormfish")
+        FishData.bundledFishBuilder().fish(MOD_ID, "stormfish")
                 .size(45, 60, 115)
                 .strength(0.75f).speed(1.25f)
                 .behavior(MinigameBehavior.JITTER)
@@ -113,7 +113,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0.02f, 0.04f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "battlegill")
+        FishData.bundledFishBuilder().fish(MOD_ID, "battlegill")
                 .size(30, 45, 85)
                 .strength(0.75f).speed(1.3f)
                 .behavior(MinigameBehavior.PLATEAU)
@@ -128,7 +128,7 @@ public class FishOfThievesFishData {
                 .displayData(display -> display.offsets(0f, 0.03f, 0f))
                 .build(output);
 
-        FishData.builder().fish(MOD_ID, "wrecker")
+        FishData.bundledFishBuilder().fish(MOD_ID, "wrecker")
                 .size(30, 45, 85)
                 .strength(0.78f).speed(1.35f)
                 .behavior(MinigameBehavior.JITTER)

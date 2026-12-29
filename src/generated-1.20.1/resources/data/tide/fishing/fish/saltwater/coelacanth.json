@@ -55,7 +55,7 @@
     "description": "journal.description.tide.coelacanth",
     "group": "saltwater",
     "location": "journal.info.location.deep_ocean",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "modifiers": [
     {

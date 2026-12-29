@@ -10,6 +10,7 @@
   },
   "fish": "hybrid_aquatic:tuna",
   "journal_profile": {
-    "description": "journal.description.hybrid_aquatic.tuna"
+    "description": "journal.description.hybrid_aquatic.tuna",
+    "rarity": "tide:common"
   }
 }

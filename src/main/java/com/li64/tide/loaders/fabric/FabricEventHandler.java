@@ -45,6 +45,9 @@ public class FabricEventHandler {
         });
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> TideEventHandler.serverStarted());
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, manager, success) -> {
+            if (success) server.getPlayerList().getPlayers().forEach(TideEventHandler::syncData);
+        });
 
         ServerTickEvents.END_SERVER_TICK.register(TideEventHandler::endServerTick);
 

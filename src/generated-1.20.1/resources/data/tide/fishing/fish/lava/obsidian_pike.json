@@ -16,7 +16,7 @@
     "description": "journal.description.tide.obsidian_pike",
     "group": "lava",
     "location": "journal.info.location.lava",
-    "rarity": "uncommon"
+    "rarity": "tide:uncommon"
   },
   "selection_weight": 30.0,
   "size": {

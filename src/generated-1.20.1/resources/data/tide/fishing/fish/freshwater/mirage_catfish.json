@@ -43,7 +43,7 @@
     "description": "journal.description.tide.mirage_catfish",
     "group": "freshwater",
     "location": "journal.info.location.desert",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_quality": 0.5,
   "selection_weight": 8.0,

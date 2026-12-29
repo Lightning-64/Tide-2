@@ -36,7 +36,8 @@
   "journal_profile": {
     "description": "journal.description.tide.pike",
     "group": "freshwater",
-    "location": "journal.info.location.freshwater"
+    "location": "journal.info.location.freshwater",
+    "rarity": "tide:common"
   },
   "modifiers": [
     {

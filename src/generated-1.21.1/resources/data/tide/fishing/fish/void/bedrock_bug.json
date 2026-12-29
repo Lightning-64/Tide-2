@@ -21,7 +21,8 @@
   "journal_profile": {
     "description": "journal.description.tide.bedrock_bug",
     "group": "void",
-    "location": "journal.info.location.void"
+    "location": "journal.info.location.void",
+    "rarity": "tide:common"
   },
   "selection_weight": 44.0,
   "size": {

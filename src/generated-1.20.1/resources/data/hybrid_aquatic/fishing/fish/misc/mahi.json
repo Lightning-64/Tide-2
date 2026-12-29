@@ -10,6 +10,7 @@
   },
   "fish": "hybrid_aquatic:mahi",
   "journal_profile": {
-    "description": "journal.description.hybrid_aquatic.mahi"
+    "description": "journal.description.hybrid_aquatic.mahi",
+    "rarity": "tide:common"
   }
 }

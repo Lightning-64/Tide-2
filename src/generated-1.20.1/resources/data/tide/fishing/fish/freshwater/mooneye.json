@@ -42,7 +42,7 @@
     "description": "journal.description.tide.mooneye",
     "group": "freshwater",
     "location": "journal.info.location.freshwater",
-    "rarity": "very_rare"
+    "rarity": "tide:very_rare"
   },
   "modifiers": [
     {

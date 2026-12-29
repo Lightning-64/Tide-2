@@ -21,7 +21,8 @@
   "journal_profile": {
     "description": "journal.description.tide.amber_rockfish",
     "group": "void",
-    "location": "journal.info.location.void"
+    "location": "journal.info.location.void",
+    "rarity": "tide:common"
   },
   "selection_weight": 55.0,
   "size": {

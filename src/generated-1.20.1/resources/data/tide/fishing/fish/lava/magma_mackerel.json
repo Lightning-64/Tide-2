@@ -15,7 +15,8 @@
   "journal_profile": {
     "description": "journal.description.tide.magma_mackerel",
     "group": "lava",
-    "location": "journal.info.location.lava"
+    "location": "journal.info.location.lava",
+    "rarity": "tide:common"
   },
   "selection_weight": 50.0,
   "size": {

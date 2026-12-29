@@ -30,7 +30,7 @@
     "description": "journal.description.hybrid_aquatic.golden_dorado",
     "group": "freshwater",
     "location": "journal.info.location.freshwater",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "modifiers": [
     {

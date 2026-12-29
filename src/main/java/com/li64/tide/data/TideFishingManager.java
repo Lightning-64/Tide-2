@@ -41,9 +41,9 @@ public class TideFishingManager {
     }
 
     public Map<FishingEntry, Double> test(FishingContext context, TestType type) {
+        if (type == TestType.FISH) return FishSelector.getFishProbabilities(context);
         Map<FishingEntry, Double> results = new HashMap<>();
-        if (type == TestType.FISH) this.fishSelector.getResult(context, results, entry -> entry.matchesTestType(type));
-        else if (type == TestType.CRATES) this.crateSelector.getResult(context, results, entry -> entry.matchesTestType(type));
+        if (type == TestType.CRATES) this.crateSelector.getResult(context, results, entry -> entry.matchesTestType(type));
         else FishingRandomSelector.select(entries, context, results, entry -> entry.matchesTestType(type));
         return results;
     }

@@ -22,7 +22,7 @@
     "description": "journal.description.tide.voidseeker",
     "group": "void",
     "location": "journal.info.location.void",
-    "rarity": "legendary"
+    "rarity": "tide:legendary"
   },
   "selection_weight": 3.0,
   "size": {

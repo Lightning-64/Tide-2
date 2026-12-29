@@ -32,7 +32,7 @@
     "description": "journal.description.tide.mahi_mahi",
     "group": "saltwater",
     "location": "journal.info.location.saltwater",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "modifiers": [
     {

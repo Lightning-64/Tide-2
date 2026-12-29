@@ -10,9 +10,13 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 public class TideEventHandler {
-    public static void onPlayerJoinWorld(ServerPlayer player) {
+    /// Send current server settings and datapack data on login and successful reload.
+    public static void syncData(ServerPlayer player) {
         Tide.NETWORK.sendToPlayer(new SyncDataMsg(), player);
+    }
 
+    public static void onPlayerJoinWorld(ServerPlayer player) {
+        syncData(player);
         TidePlayerData playerData = TidePlayerData.getOrCreate(player);
         if (Tide.SERVER_CONFIG.journal.giveJournal && !playerData.gotJournal) {
             if (player.addItem(TideItems.FISHING_JOURNAL.getDefaultInstance()))

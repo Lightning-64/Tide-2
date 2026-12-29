@@ -52,7 +52,7 @@
     "description": "journal.description.tide.sand_tiger_shark",
     "group": "freshwater",
     "location": "journal.info.location.desert",
-    "rarity": "rare"
+    "rarity": "tide:rare"
   },
   "selection_weight": 7.0,
   "size": {
